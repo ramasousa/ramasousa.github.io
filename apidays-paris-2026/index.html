@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>apidays Paris 2026 em sete temas</title>
+<meta name="description" content="Relatório de campo do apidays Paris 2026: dezoito sessões em três dias, organizadas em sete temas sobre MCP, agentes, governança e soberania, com checagem contra fontes públicas.">
+<meta property="og:title" content="apidays Paris 2026 em sete temas">
+<meta property="og:description" content="Relatório de campo do apidays Paris 2026: dezoito sessões em três dias, organizadas em sete temas sobre MCP, agentes, governança e soberania, com checagem contra fontes públicas.">
+<meta property="og:type" content="article">
+<meta name="author" content="Raul Sousa">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Syne:wght@700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Velo.ai Design System. Layout: hero ink, faixa de síntese ink-deep, corpo cream em coluna de leitura com cards expansíveis. Tema único por escolha. */
+:root {
+  --cream:#f5f2ec; --cream-2:#ebe6dc; --cream-3:#dcd6c8; --white:#ffffff;
+  --ink:#0b1219; --ink-deep:#070c11; --ink-2:#243444; --ink-3:#5c7082; --ink-4:#98a8b6;
+  --red:#bf1e2d; --red-br:#ff4757; --red-soft:rgba(191,30,45,.08); --red-line:rgba(191,30,45,.22);
+  --green:#4fc79a; --green-d:#1d8f66; --green-s:rgba(79,199,154,.12);
+  --amber:#e0a95f; --amber-d:#b57320; --amber-s:rgba(224,169,95,.12);
+  --blue:#5b9dd9; --blue-d:#2c6ba8; --blue-s:rgba(91,157,217,.12);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --display:'Syne',system-ui,sans-serif;
+  --body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,monospace;
+  color-scheme: light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink-2);font-family:var(--body);font-size:16px;line-height:1.68;-webkit-font-smoothing:antialiased}
+a{color:var(--red);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--red-br);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:800;text-wrap:balance;margin:0}
+p{margin:0 0 14px}
+code{font-family:var(--mono);font-size:.86em;background:var(--cream-2);border:1px solid var(--cream-3);border-radius:3px;padding:1px 5px;overflow-wrap:anywhere}
+
+.wrap{max-width:1080px;margin:0 auto;padding:0 40px}
+.read{max-width:720px}
+
+/* Eyebrow */
+.eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.eyebrow::before{content:'';display:block;width:14px;height:1px;background:var(--red);flex:none}
+.dark .eyebrow{color:var(--red-br)}
+.dark .eyebrow::before{background:var(--red-br)}
+
+/* Dark surfaces */
+.dark{position:relative;overflow:hidden;color:var(--cream)}
+.noise{position:absolute;inset:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E")}
+.glow{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(ellipse,rgba(191,30,45,.16) 0%,transparent 70%)}
+.dark .wrap{position:relative}
+
+/* Hero */
+.hero{background:var(--ink)}
+.hero .wrap{padding-top:72px;padding-bottom:64px}
+.hero h1{font-size:clamp(34px,6.4vw,68px);letter-spacing:-.045em;line-height:1.02;max-width:900px}
+.hero h1 em{font-style:normal;color:var(--red-br)}
+.hero .lede{font-size:clamp(16px,2vw,19px);font-weight:300;color:var(--ink-4);max-width:680px;margin:22px 0 30px;line-height:1.65}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;padding:5px 11px;border-radius:20px;border:1px solid rgba(255,255,255,.14);color:var(--cream);background:rgba(255,255,255,.04)}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:20;background:var(--ink-deep);border-bottom:1px solid rgba(255,255,255,.07)}
+.nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:0;padding-bottom:0;scrollbar-width:none}
+.nav .wrap::-webkit-scrollbar{display:none}
+.nav a{flex:none;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-4);text-decoration:none;padding:14px 12px;border-bottom:2px solid transparent;transition:color .3s var(--ease),border-color .3s var(--ease)}
+.nav a:hover,.nav a.on{color:var(--cream);border-bottom-color:var(--red-br)}
+
+/* Synthesis band */
+.band{background:var(--ink-deep)}
+.band .wrap{padding-top:56px;padding-bottom:60px}
+.band h2{font-size:clamp(24px,3.6vw,36px);letter-spacing:-.035em;line-height:1.1;max-width:760px;margin-bottom:28px}
+.stack{display:grid;gap:10px}
+.layer{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:start;padding:18px 20px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.04);border-radius:3px;border-left:3px solid var(--red-br)}
+.layer.l2{border-left-color:var(--amber)}
+.layer.l3{border-left-color:var(--blue)}
+.layer.l4{border-left-color:var(--green)}
+.layer.l5{border-left-color:var(--ink-4)}
+.layer.l6{border-left-color:var(--cream-3)}
+.layer.l7{border-left-color:var(--red)}
+.layer .k{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-4);padding-top:5px}
+.layer h3{font-size:19px;letter-spacing:-.025em;margin-bottom:5px;color:var(--cream)}
+.layer p{margin:0;color:var(--ink-4);font-size:14.5px;line-height:1.6}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:26px}
+.kpi{padding:18px 18px 16px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.04);border-radius:3px}
+.big-num{font-family:var(--display);font-weight:800;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.kpi .big-num{font-size:clamp(28px,4vw,44px);color:var(--cream)}
+.kpi .big-num small{font-size:.5em;letter-spacing:-.02em;color:var(--ink-4);font-weight:700}
+.kpi p{margin:10px 0 0;font-size:12.5px;line-height:1.5;color:var(--ink-4)}
+
+/* Main */
+main .wrap{padding-top:64px;padding-bottom:20px}
+section{margin-bottom:76px;scroll-margin-top:60px}
+section > h2{font-size:clamp(26px,4vw,40px);letter-spacing:-.04em;line-height:1.08;margin-bottom:10px;color:var(--ink)}
+.sub{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--ink-3);margin-bottom:24px}
+h3.h{font-size:20px;letter-spacing:-.025em;color:var(--ink);margin:34px 0 12px}
+.callout{background:var(--white);border:1px solid var(--cream-3);border-left:3px solid var(--red);border-radius:4px;padding:20px 22px;margin:22px 0}
+.callout p:last-child{margin-bottom:0}
+.callout strong{color:var(--ink)}
+ul.plain{margin:0 0 14px;padding-left:20px}
+ul.plain li{margin-bottom:7px}
+
+/* Cards */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{position:relative;background:var(--white);border:1px solid var(--cream-3);border-radius:4px;overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.card::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--cream-3)}
+.card.c-red::after{background:var(--red)}
+.card.c-amber::after{background:var(--amber)}
+.card.c-blue::after{background:var(--blue)}
+.card.c-green::after{background:var(--green)}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(11,18,25,.1)}
+.card.open{box-shadow:0 0 0 2px var(--red-br),0 16px 40px rgba(11,18,25,.12)}
+.card-head{display:block;width:100%;text-align:left;background:none;border:0;padding:22px 20px 18px;cursor:pointer;font:inherit;color:inherit}
+.card-head .n{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--ink-4);text-transform:uppercase;display:flex;justify-content:space-between;gap:10px;margin-bottom:8px}
+.card-head .n i{font-style:normal;color:var(--red);transition:transform .3s var(--ease)}
+.card.open .card-head .n i{transform:rotate(45deg)}
+.card-head h4{font-family:var(--display);font-weight:700;font-size:17px;letter-spacing:-.02em;line-height:1.22;margin:0 0 6px;color:var(--ink)}
+.card-head p{margin:0;font-size:14px;line-height:1.55;color:var(--ink-3)}
+.card-body{max-height:0;overflow:hidden;opacity:0;transition:max-height .5s var(--ease),opacity .35s var(--ease)}
+.read h3{font-size:20px;letter-spacing:-.03em;color:var(--ink);margin:30px 0 8px}
+.card.open .card-body{max-height:2600px;opacity:1}
+.card-body .in{padding:0 20px 20px;font-size:14.5px;line-height:1.62;border-top:1px solid var(--cream-2);padding-top:16px}
+.card-body .in p:last-child,.card-body .in ul:last-child{margin-bottom:0}
+.static{background:var(--white);border:1px solid var(--cream-3);border-radius:4px;padding:20px}
+.static h4{font-family:var(--display);font-weight:700;font-size:16px;letter-spacing:-.02em;margin:0 0 6px;color:var(--ink)}
+.static p{margin:0;font-size:14px;line-height:1.55;color:var(--ink-3)}
+
+/* Tags de data e agenda */
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 22px}
+.day{background:var(--white);border:1px solid var(--cream-3);border-radius:4px;margin:14px 0;overflow:hidden}
+.day-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--cream-2)}
+.day-h b{font-family:var(--display);font-weight:800;font-size:18px;letter-spacing:-.03em;color:var(--ink)}
+.day-h span{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.slot{display:grid;grid-template-columns:64px 1fr;gap:14px;padding:13px 18px;border-bottom:1px solid var(--cream-2);text-decoration:none;color:inherit;transition:background .3s var(--ease)}
+.slot:last-child{border-bottom:0}
+a.slot:hover{background:var(--cream)}
+.slot time{font-family:var(--mono);font-size:12px;color:var(--red);padding-top:2px;font-variant-numeric:tabular-nums}
+.slot b{display:block;color:var(--ink);font-weight:600;font-size:15px;line-height:1.35}
+.slot small{display:block;font-size:13px;color:var(--ink-3);line-height:1.45;margin-top:2px}
+.slot.todo b{color:var(--ink-3);font-weight:500}
+
+/* Cabeçalho de tema */
+.theme{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:end;border-top:3px solid var(--ink);padding-top:18px;margin:0 0 40px;scroll-margin-top:60px}
+.theme .num{font-family:var(--display);font-weight:800;font-size:clamp(52px,9vw,84px);letter-spacing:-.05em;line-height:.85;color:var(--red)}
+.theme h2{font-size:clamp(24px,3.6vw,34px);letter-spacing:-.035em;line-height:1.1;color:var(--ink);margin-bottom:6px}
+.theme p{margin:0;font-size:15px;color:var(--ink-3);max-width:640px;line-height:1.55}
+.theme .count{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-4);display:block;margin-top:8px}
+
+/* Badges */
+.badge,.flag{display:inline-flex;align-items:center;font-family:var(--mono);font-size:10px;letter-spacing:.06em;padding:3px 9px;border-radius:20px;white-space:nowrap}
+.badge-green{background:var(--green-s);color:var(--green-d);border:1px solid rgba(79,199,154,.3)}
+.badge-amber{background:var(--amber-s);color:var(--amber-d);border:1px solid rgba(224,169,95,.3)}
+.badge-gray{background:var(--cream-2);color:var(--ink-3);border:1px solid var(--cream-3)}
+.badge-blue{background:var(--blue-s);color:var(--blue-d);border:1px solid rgba(91,157,217,.25)}
+.flag{background:var(--red-soft);color:var(--red);border:1px solid var(--red-line)}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0;counter-reset:s}
+.steps.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.steps.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.step{background:var(--white);border:1px solid var(--cream-3);border-radius:4px;padding:18px 16px;counter-increment:s;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.step:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(11,18,25,.1)}
+.step::before{content:counter(s,decimal-leading-zero);font-family:var(--display);font-weight:800;font-size:28px;letter-spacing:-.05em;color:var(--red);display:block;line-height:1;margin-bottom:10px}
+.step h4{font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:-.02em;margin:0 0 5px;color:var(--ink)}
+.step p{margin:0;font-size:13.5px;line-height:1.5;color:var(--ink-3)}
+.step .when{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-4);display:block;margin-top:9px}
+
+/* Pairs (analogia) */
+.pairs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.pair{background:var(--white);border:1px solid var(--cream-3);border-radius:4px;padding:14px 16px}
+.pair span{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-4);display:block;margin-bottom:3px}
+.pair b{font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:-.02em;color:var(--ink)}
+
+/* Accordion (checagem) */
+.acc{display:grid;gap:8px;margin:18px 0}
+.acc .card-head{padding:16px 18px 14px}
+.acc .card-head h4{font-size:15.5px;margin:6px 0 0}
+.acc .card::after{display:none}
+.acc .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.acc .row i{font-style:normal;font-family:var(--mono);color:var(--red);transition:transform .3s var(--ease)}
+.acc .card.open .row i{transform:rotate(45deg)}
+.acc .in{padding:14px 18px 18px}
+
+/* Inventory bar */
+.inv{background:var(--white);border:1px solid var(--cream-3);border-radius:4px;padding:22px 20px;margin:18px 0}
+.inv-top{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.inv-top .big-num{font-size:52px;color:var(--ink)}
+.inv-top p{margin:0;font-size:14px;color:var(--ink-3);max-width:520px}
+.bar{display:flex;height:44px;border-radius:3px;overflow:hidden;border:1px solid var(--cream-3)}
+.bar div{display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11px;color:var(--white);min-width:0}
+.bar .a{flex:25;background:var(--red)}
+.bar .b{flex:6;background:var(--amber-d)}
+.bar .c{flex:3;background:var(--green-d)}
+.bar .d{flex:2;background:var(--ink-3)}
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 20px;margin-top:14px;font-size:13.5px;color:var(--ink-3)}
+.legend span{display:flex;gap:9px;align-items:baseline}
+.legend span::before{content:'';width:9px;height:9px;border-radius:50%;flex:none;transform:translateY(1px)}
+.legend .a::before{background:var(--red)} .legend .b::before{background:var(--amber-d)} .legend .c::before{background:var(--green-d)} .legend .d::before{background:var(--ink-3)}
+
+/* Checklist */
+.check{display:grid;gap:8px;margin:18px 0}
+.check label{display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:start;background:var(--white);border:1px solid var(--cream-3);border-radius:4px;padding:14px 16px;cursor:pointer;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.check label:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(11,18,25,.1)}
+.check input{width:18px;height:18px;margin:3px 0 0;accent-color:var(--red)}
+.check b{display:block;color:var(--ink);font-weight:600;font-size:15px}
+.check small{display:block;font-size:13.5px;color:var(--ink-3);line-height:1.5;margin-top:2px}
+.check input:checked + div b{text-decoration:line-through;color:var(--ink-4)}
+.progress{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--ink-3)}
+
+/* Refs */
+.refs{display:grid;gap:8px;counter-reset:r;margin:18px 0;padding:0;list-style:none}
+.refs li{counter-increment:r;display:grid;grid-template-columns:34px 1fr;gap:6px;background:var(--white);border:1px solid var(--cream-3);border-radius:4px;padding:12px 16px;font-size:14px;line-height:1.5}
+.refs li::before{content:counter(r,decimal-leading-zero);font-family:var(--mono);font-size:11px;color:var(--red);padding-top:2px}
+.refs a{overflow-wrap:anywhere}
+.refs small{display:block;color:var(--ink-3);font-size:12.5px}
+sup a{font-family:var(--mono);font-size:10px;text-decoration:none;padding:0 2px}
+
+footer{border-top:1px solid var(--cream-3);font-family:var(--mono);font-size:10.5px;color:var(--ink-4);letter-spacing:.04em}
+footer .wrap{padding-top:22px;padding-bottom:40px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:820px){
+  .wrap{padding-left:24px;padding-right:24px}
+  .hero .wrap{padding-top:48px;padding-bottom:44px}
+  .grid,.grid.three,.steps,.steps.three,.steps.five,.pairs,.kpis,.legend{grid-template-columns:1fr}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .layer{grid-template-columns:1fr;gap:6px}
+  section{margin-bottom:56px}
+  .inv-top .big-num{font-size:44px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none !important}
+}
+</style>
+</head>
+<body>
+
+<header class="hero dark">
+  <div class="noise"></div>
+  <div class="glow" style="width:620px;height:620px;top:-260px;right:-180px"></div>
+  <div class="glow" style="width:420px;height:420px;bottom:-240px;left:-140px"></div>
+  <div class="wrap">
+    <div class="eyebrow">apidays Paris 2026 · Relatório consolidado</div>
+    <h1>Os agentes saíram do protótipo. A conversa agora é <em>plataforma, identidade e confiança</em>.</h1>
+    <p class="lede">Três dias e dezoito sessões organizadas em sete temas. Cada sessão traz data e horário, foi conferida contra fontes públicas.</p>
+    <div class="meta">
+      <span class="chip">CNIT Forest · La Défense</span>
+      <span class="chip">1 a 3 de dezembro de 2026</span>
+      <span class="chip">Notas de Raul Sousa</span>
+      <span class="chip">18 sessões · 3 dias · 7 temas</span>
+    </div>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Seções">
+  <div class="wrap">
+    <a href="#sintese">Síntese</a>
+    <a href="#agenda">Agenda</a>
+    <a href="#tema1">Fluxo</a>
+    <a href="#tema2">Identidade</a>
+    <a href="#tema3">Desenho</a>
+    <a href="#tema4">Governança</a>
+    <a href="#tema5">Engenharia</a>
+    <a href="#tema6">Soberania</a>
+    <a href="#tema7">Quem constrói</a>
+    <a href="#checagem">Checagem</a>
+    
+    <a href="#referencias">Referências</a>
+  </div>
+</nav>
+
+<div class="band dark" id="sintese">
+  <div class="noise"></div>
+  <div class="wrap">
+    <div class="eyebrow">Síntese em um minuto</div>
+    <h2>A tecnologia para agentes está pronta. O que separou quem avança de quem trava, nos três dias, foi plataforma organizada, identidade verificável e controles automatizados.</h2>
+    <div class="stack">
+      <div class="layer">
+        <div class="k">Tema 1 · Fluxo</div>
+        <div><h3>O protocolo dá as chamadas. As skills dão o processo.</h3><p>No comércio agêntico, o MCP expõe carrinho e pagamento, e o passo a passo da transação viaja em skills que qualquer agente segue.</p></div>
+      </div>
+      <div class="layer l2">
+        <div class="k">Tema 2 · Identidade</div>
+        <div><h3>Agente sem usuário precisa de crachá próprio.</h3><p>O rascunho WAG propõe confiar na plataforma que emite o agente, com identidade individual e revogação central.</p></div>
+      </div>
+      <div class="layer l3">
+        <div class="k">Tema 3 · Desenho</div>
+        <div><h3>Poucas ferramentas, descritas pela intenção.</h3><p>Embrulhar a API custa caro e erra. O agente não lê documentação: ele tenta, e o desenho precisa dizer o que cada coisa faz e qual é o próximo passo.</p></div>
+      </div>
+      <div class="layer l4">
+        <div class="k">Tema 4 · Governança e segurança</div>
+        <div><h3>Os controles ficam na plataforma, não em cada time.</h3><p>Ponto central de política, identidade verificada a cada salto, orçamento de tokens no gateway e mitigação de vulnerabilidades em velocidade de máquina.</p></div>
+      </div>
+      <div class="layer l5">
+        <div class="k">Tema 5 · Engenharia com agentes</div>
+        <div><h3>Escrever código ficou barato. O gargalo é confiar no que vai para produção.</h3><p>Separar intenção de execução, fábrica padrão, revisão proporcional ao risco e compliance como código.</p></div>
+      </div>
+      <div class="layer l6">
+        <div class="k">Tema 6 · Soberania e modelos</div>
+        <div><h3>Soberania é dominar as dependências, não eliminá-las.</h3><p>Duas perguntas: a operação roda sem este fornecedor, e dá para trocar em prazo e custo aceitáveis?</p></div>
+      </div>
+      <div class="layer l7">
+        <div class="k">Tema 7 · Quem constrói mudou</div>
+        <div><h3>O dono do negócio virou o construtor.</h3><p>Uma rede de padarias fez o próprio ERP. Assistentes pessoais já se conectam a contas e pagam. O cliente chega por agente, com ou sem a porta oficial.</p></div>
+      </div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="big-num">85<small>%</small></div><p>menos tokens com busca de ferramentas sob demanda, segundo a Anthropic</p></div>
+      <div class="kpi"><div class="big-num">40<small>%+</small></div><p>dos pull requests no GitHub em setembro de 2026 foram abertos por agentes de IA</p></div>
+      <div class="kpi"><div class="big-num">99,9<small>%</small></div><p>de redução medida pela Cloudflare ao expor sua API inteira em Code Mode</p></div>
+      <div class="kpi"><div class="big-num">339</div><p>sessões na agenda do evento, segundo um mapeamento independente</p></div>
+    </div>
+  </div>
+</div>
+
+<main>
+<div class="wrap">
+
+<section id="contexto">
+  <div class="eyebrow">Contexto</div>
+  <h2>O evento e este documento</h2>
+  <div class="read">
+    <p>O apidays Paris acontece de 1 a 3 de dezembro de 2026 no CNIT Forest, em La Défense, dentro do guarda-chuva FOST Paris, que reúne dezenas de eventos no mesmo espaço.<sup><a href="#r1">1</a></sup> O tema oficial da edição é a construção de ecossistemas de IA confiáveis, independentes e resilientes com APIs. O MCP Summit Europe ocupa os dias 2 e 3.<sup><a href="#r2">2</a></sup></p>
+    <p>Um mapeamento independente da agenda contou 339 sessões e apontou "prontidão para agentes" como o assunto dominante, com as palestras indo além de "ter um servidor MCP" para discutir se as ferramentas dele são boas.<sup><a href="#r3">3</a></sup> As dezoito sessões registradas aqui confirmam essa leitura. Elas vieram de quatro trilhas que dividem o espaço: apidays, ContextCon &amp; MCP Summit, Cloud Native AI Summit e Build It Summit. A próxima edição está anunciada para 7 a 9 de dezembro de 2027.</p>
+    <div class="callout">
+      <p><strong>Como ler.</strong> O conteúdo das palestras vem de notas ditadas ao vivo, então há trechos faltando e nomes que o ditado pode ter distorcido. Tudo que é afirmação de palestrante está atribuído a ele. A seção <a href="#checagem">Checagem</a> mostra o que as fontes originais confirmam, corrigem ou não permitem verificar. Onze das dezoito sessões foram apresentadas por fornecedores falando do próprio produto, e isso está indicado em cada uma.</p>
+    </div>
+  </div>
+</section>
+
+<section id="agenda">
+  <div class="eyebrow">Agenda</div>
+  <h2>As dezoito sessões, por dia</h2>
+  <div class="sub">Toque em uma sessão para ir ao tema correspondente · horários com "≈" são aproximados</div>
+  <div class="day">
+    <div class="day-h"><b>Dia 1</b><span>Terça, 1 de dezembro</span></div>
+    <a class="slot" href="#comercio"><time>≈10h00</time><div><b>Comércio agêntico: feed, MCP e skills</b><small>Palestrante não identificado · Tema 1</small></div></a>
+    <a class="slot" href="#identidade"><time>≈10h30</time><div><b>Agents Without Users</b><small>Aaron, coautor do rascunho WAG · Tema 2</small></div></a>
+    <a class="slot" href="#desenho"><time>12h00</time><div><b>How to Design an MCP for Agents</b><small>Quentin de Quelen, Meilisearch · Tema 3</small></div></a>
+    <a class="slot" href="#governanca"><time>12h30</time><div><b>MCP: Where agents meet enterprise governance</b><small>Jose Monteagudo e Anuj Kumar, Axway · Tema 4</small></div></a>
+    <a class="slot" href="#modelos"><time>15h10</time><div><b>OpenLLM France: os modelos Lucie e Luciole</b><small>Julie, Linagora · Tema 6</small></div></a>
+    <a class="slot" href="#relato"><time>≈15h40</time><div><b>From discovery to API with AI</b><small>Mike Amundsen · Tema 5</small></div></a>
+  </div>
+  <div class="day">
+    <div class="day-h"><b>Dia 2</b><span>Quarta, 2 de dezembro</span></div>
+    <a class="slot" href="#soberania"><time>10h00</time><div><b>Shifting demand, integrating supply</b><small>Painel com oito participantes · Tema 6</small></div></a>
+    <a class="slot" href="#shirudo"><time>≈11h30</time><div><b>Defesa contra vulnerabilidades em velocidade de máquina</b><small>Liz Rice, Isovalent (Cisco) · Tema 4</small></div></a>
+    <a class="slot" href="#fabricas"><time>11h50</time><div><b>Multiplayer factories</b><small>Patrick Debois, Tessl · Tema 5</small></div></a>
+    <a class="slot" href="#airbus"><time>12h20</time><div><b>Sovereignty in Motion: From Cloud to AI</b><small>Julien Manteau e Alena Bruchon, Airbus · Tema 6</small></div></a>
+    <a class="slot" href="#decathlon"><time>12h45</time><div><b>What does it take to make AI systemic @ scale?</b><small>Romain Taillade, Decathlon Digital · Tema 5</small></div></a>
+    <a class="slot" href="#mistral"><time>≈14h30</time><div><b>Scaling AI-Driven Engineering without Scaling Risk</b><small>Jean Burellier, Mistral AI · Tema 5</small></div></a>
+    <a class="slot" href="#redhat"><time>≈15h00</time><div><b>Cloud native defense in depth for agentic AI</b><small>Vincent Caldeira e Christopher, Red Hat · Tema 4</small></div></a>
+  </div>
+  <div class="day">
+    <div class="day-h"><b>Dia 3</b><span>Quinta, 3 de dezembro</span></div>
+    <a class="slot" href="#softr"><time>10h05</time><div><b>From AI prototypes to trusted business software</b><small>Mariam Hakobyan, Softr · Tema 7</small></div></a>
+    <a class="slot" href="#padaria"><time>10h20</time><div><b>From shop floor to dashboard</b><small>Jean-François Bandet, BO&amp;MIE · Tema 7</small></div></a>
+    <a class="slot" href="#lovable"><time>11h00</time><div><b>5 unhinged AI demos, and how I built them</b><small>Max Gfeller, Lovable · Tema 7</small></div></a>
+    <a class="slot" href="#assistentes"><time>≈11h30</time><div><b>Agentes autônomos e assistentes pessoais</b><small>Thibaut, Delos, e Hugo, Twin · Tema 7</small></div></a>
+    <a class="slot" href="#aiready"><time>≈12h30</time><div><b>Making your APIs AI ready</b><small>Mike Amundsen · Tema 3</small></div></a>
+  </div>
+</section>
+
+<div class="theme" id="tema1">
+  <div class="num">01</div>
+  <div><h2>Fluxo: o processo viaja em skills</h2><p>Como uma transação de vários passos acontece dentro de um agente que não conhece o seu negócio.</p><span class="count">1 sessão</span></div>
+</div>
+
+<section id="comercio">
+  <div class="eyebrow">Tema 1 · Sessão</div>
+  <h2>Comércio agêntico: feed, MCP e skills</h2>
+  <div class="sub">Palestrante não identificado nas notas · início da sessão não capturado</div>
+  <div class="tags"><span class="badge badge-gray">Dia 1 · ter 1 dez</span><span class="badge badge-gray">≈10h00</span></div>
+  <div class="read">
+    <p>A palestra partiu de um problema de escala. Um catálogo de 100 mil SKUs, agregado de muitos lojistas, não cabe em chamadas de ferramenta uma a uma. A solução apresentada combina duas fontes: um <strong>feed de produtos</strong> para descoberta e chamadas <strong>MCP ao vivo</strong> no momento de colocar no carrinho, quando o agente precisa confirmar disponibilidade, preço e frete.</p>
+  </div>
+
+  <div class="grid">
+    <article class="card c-red">
+      <button class="card-head" aria-expanded="false"><span class="n">A abordagem da OpenAI <i>+</i></span><h4>Feed, ferramentas de carrinho e uma carteira para o agente pagar</h4><p>O palestrante descreveu o playbook de comércio recém-lançado pela OpenAI.</p></button>
+      <div class="card-body"><div class="in">
+        <p>Segundo ele, o pedido ao lojista é: entregue o feed e implemente ferramentas para gerir o carrinho, abrir a sessão de checkout e pagar com a carteira do ChatGPT. Quando não há MCP disponível, o agente usa um navegador e clica no site como um cliente faria.</p>
+        <p>A documentação da OpenAI confirma a estrutura: feeds de produto, acesso do navegador em nuvem, pagamento com ChatGPT Wallet, um plugin com ações estruturadas, login e cadastro do negócio. O caminho por navegador segue o fluxo existente do site e exige pouco esforço de engenharia; o plugin exige mais integração e dá controle sobre validação e execução.<sup><a href="#r4">4</a></sup></p>
+      </div></div>
+    </article>
+    <article class="card c-amber">
+      <button class="card-head" aria-expanded="false"><span class="n">A abordagem da Shopify <i>+</i></span><h4>UCP por baixo, skills para ensinar o fluxo a qualquer agente</h4><p>Como vender dentro de um agente que não fala o seu protocolo nativamente.</p></button>
+      <div class="card-body"><div class="in">
+        <p>O argumento do palestrante: o Google implementa o UCP de forma procedural e estática. Em outros agentes, a Shopify usa skills para explicar quais chamadas MCP correspondem ao UCP e em que ordem executá-las, obtendo o mesmo fluxo de compra.</p>
+        <p>A documentação da Shopify descreve o UCP como padrão aberto desenvolvido por Shopify e Google, com transporte por REST, MCP e outros.<sup><a href="#r6">6</a></sup> Para desenvolvedores, a Shopify distribui uma skill de UCP que funciona em qualquer agente compatível com o formato de skills.<sup><a href="#r8">8</a></sup></p>
+      </div></div>
+    </article>
+  </div>
+
+  <div class="read">
+    <div class="callout">
+      <p><strong>A tese que fica.</strong> Protocolo baseado em MCP dá flexibilidade. Skills carregam o fluxo, os passos obrigatórios, a terminologia e as restrições do negócio. O palestrante fechou perguntando como escalar esse modelo para outros domínios, porque toda empresa que vende um serviço tem vocabulário, regras e processo próprios. Um banco é o caso extremo dessa descrição.</p>
+    </div>
+  </div>
+</section>
+
+<div class="theme" id="tema2">
+  <div class="num">02</div>
+  <div><h2>Identidade: o agente precisa de crachá próprio</h2><p>Quem é o agente, em nome de quem age e como se revoga o acesso dele.</p><span class="count">1 sessão</span></div>
+</div>
+
+<section id="identidade">
+  <div class="eyebrow">Tema 2 · Sessão</div>
+  <h2>Agents Without Users</h2>
+  <div class="sub">Apresentada por "Aaron", coautor do rascunho · provavelmente Aaron Parecki (Okta)</div>
+  <div class="tags"><span class="badge badge-gray">Dia 1 · ter 1 dez</span><span class="badge badge-gray">≈10h30</span></div>
+  <div class="read">
+    <p>O cenário: um agente continua trabalhando depois que todos saíram do escritório. Ele vive num canal de chat, num repositório ou numa esteira, e recebe o pedido de comentar um ticket. Precisa de um token de acesso. <strong>De quem é a conta que ele usa?</strong></p>
+    <p>Duas condições precisam valer. O agente representa o time, então enxerga o que o time enxerga, nem mais nem menos do que uma pessoa específica. E o comentário aparece no nome do agente, com identidade própria, nunca como se uma pessoa tivesse escrito e nunca como uma conta de serviço genérica.</p>
+  </div>
+
+  <h3 class="h">A analogia do hotel</h3>
+  <div class="read"><p>No OAuth tradicional, o hóspede faz check-in, mostra documento e recebe um cartão-chave de vida curta. Funciona porque alguém está no balcão. Um agente autônomo é funcionário do hotel: entra por outra porta, com outra credencial.</p></div>
+  <div class="pairs">
+    <div class="pair"><span>Hóspede</span><b>Usuário que consente</b></div>
+    <div class="pair"><span>Cartão-chave</span><b>Access token de vida curta</b></div>
+    <div class="pair"><span>Recepção</span><b>Authorization server</b></div>
+    <div class="pair"><span>Funcionário</span><b>Agente autônomo</b></div>
+    <div class="pair"><span>Agência de pessoal</span><b>Plataforma que roda os agentes</b></div>
+    <div class="pair"><span>Crachá</span><b>WAG, um JWT assinado</b></div>
+  </div>
+
+  <h3 class="h">Por que as três saídas atuais falham</h3>
+  <div class="grid three">
+    <article class="card c-red">
+      <button class="card-head" aria-expanded="false"><span class="n">Opção 1 <i>+</i></span><h4>Credencial compartilhada</h4><p>Chave de API ou conta de serviço colada num arquivo de configuração.</p></button>
+      <div class="card-body"><div class="in"><p>Nunca expira, porque ninguém quer reconfigurar. Novos agentes herdam a mesma chave, os logs ficam indistinguíveis e, quando um deles erra, a única resposta é trocar a fechadura de todos.</p></div></div>
+    </article>
+    <article class="card c-amber">
+      <button class="card-head" aria-expanded="false"><span class="n">Opção 2 <i>+</i></span><h4>Acesso emprestado de uma pessoa</h4><p>Alguém passa pelo fluxo OAuth e o agente fica com o token.</p></button>
+      <div class="card-body"><div class="in"><p>Melhor que a chave, mas o agente passa a ter os tickets, projetos e permissões daquela pessoa. É acesso demais e de menos ao mesmo tempo, e o log registra a pessoa como autora.</p></div></div>
+    </article>
+    <article class="card c-blue">
+      <button class="card-head" aria-expanded="false"><span class="n">Opção 3 <i>+</i></span><h4>Registro individual em cada serviço</h4><p>Cada agente com seu client ID e credencial em cada console.</p></button>
+      <div class="card-body"><div class="in"><p>É o desenho correto, mas agentes nascem e morrem por tarefa. O registro manual não acompanha essa escala e, na prática, os times voltam para a opção 1.</p></div></div>
+    </article>
+  </div>
+
+  <h3 class="h">A proposta: Workload Authorization Grant</h3>
+  <div class="read"><p>O serviço estabelece confiança com a plataforma de agentes uma única vez. A partir daí, aceita qualquer agente que chegue com um crachá assinado por ela. É a padronização do que AWS, Microsoft e GitHub já fazem, cada um a seu modo, sob o nome de federação de identidade de workload.</p></div>
+  <div class="steps">
+    <div class="step"><h4>Cadastro do emissor</h4><p>O administrador adiciona a URL do emissor e a política do que seus agentes podem fazer. Sem client ID, sem segredo copiado.</p><span class="when">Uma vez</span></div>
+    <div class="step"><h4>Identificador do agente</h4><p>A plataforma atribui um identificador único e nunca reutilizado. Ninguém mais precisa ser avisado.</p><span class="when">A cada agente criado</span></div>
+    <div class="step"><h4>Emissão do crachá</h4><p>O agente pede à plataforma um JWT assinado que o nomeia e é endereçado a um serviço específico.</p><span class="when">A cada acesso</span></div>
+    <div class="step"><h4>Troca por token</h4><p>O agente apresenta o JWT no token endpoint. O serviço valida e emite o seu próprio access token, como faria para qualquer app.</p><span class="when">A cada acesso</span></div>
+  </div>
+  <div class="read">
+    <p>O texto do rascunho confirma os pontos técnicos: a requisição usa o grant <code>jwt-bearer</code> do RFC 7523, o servidor não pode exigir registro de cliente por agente e não emite refresh tokens para esse grant.<sup><a href="#r10">10</a></sup></p>
+  </div>
+
+  <h3 class="h">O IdP corporativo no meio</h3>
+  <div class="read">
+    <p>Na segunda metade, o palestrante acrescentou uma camada. As plataformas de agentes se registram no IdP da empresa. O agente apresenta o crachá da plataforma ao IdP, recebe um crachá emitido pela empresa e leva esse ao serviço final. Cada serviço confia em um único emissor por tenant.</p>
+    <ul class="plain">
+      <li><strong>Inventário.</strong> Os agentes passam a existir no diretório, ao lado das pessoas.</li>
+      <li><strong>Política.</strong> O que cada agente pode fazer e onde pode ir é decidido em um lugar.</li>
+      <li><strong>Revogação.</strong> Desligar uma plataforma ou um agente no IdP impede a emissão de novos tokens para os servidores MCP.</li>
+    </ul>
+    <p>O caminho é paralelo ao que o MCP chama de autorização gerenciada pela empresa, em que o agente age em nome de um usuário: o cliente leva o ID token ao IdP e recebe um ID-JAG para o serviço.<sup><a href="#r11">11</a> <a href="#r12">12</a></sup> No caminho do agente autônomo, o ponto de partida é o WAG. Nos dois casos, o servidor de autorização do MCP processa um grant <code>jwt-bearer</code>, o que mantém o lado do servidor quase idêntico.</p>
+  </div>
+
+  <h3 class="h">O que ficou em aberto</h3>
+  <div class="grid">
+    <div class="static"><h4>Questões do rascunho</h4><p>Prova de posse do crachá, proteção contra replay e quem é o dono do agente. O palestrante pediu contribuições nas issues.</p></div>
+    <div class="static"><h4>Consentimento em tempo de execução</h4><p>Respondendo à plateia: a seleção de capacidades vira política definida antes, na plataforma ou no IdP. Step-up e confirmação extra ainda estão em discussão.</p></div>
+    <div class="static"><h4>Agente lançado por um usuário</h4><p>Quando o agente age por conta própria mas precisa escrever em algo que pertence a quem o iniciou, o palestrante trata como problema da camada de aplicação, ainda sem resposta.</p></div>
+    <div class="static"><h4>Lacuna nas notas</h4><p>Falta um trecho entre a troca por token e a entrada do IdP corporativo. O último slide, com o link de feedback, não foi exibido.</p></div>
+  </div>
+</section>
+
+<div class="theme" id="tema3">
+  <div class="num">03</div>
+  <div><h2>Desenho: APIs e ferramentas para quem não lê documentação</h2><p>Duas sessões, uma sobre servidores MCP e outra sobre as APIs que já existem.</p><span class="count">2 sessões</span></div>
+</div>
+
+<section id="desenho">
+  <div class="eyebrow">Tema 3 · Sessão</div>
+  <h2>How to Design an MCP for Agents</h2>
+  <div class="sub">Quentin de Quelen, cofundador e CEO da Meilisearch · subtítulo: evite a armadilha do API wrapper</div>
+  <div class="tags"><span class="badge badge-gray">Dia 1 · ter 1 dez</span><span class="badge badge-gray">12h00</span></div>
+  <div class="read">
+    <p>Quentin abriu perguntando quem na sala já construiu um servidor MCP e quem começou embrulhando uma API. A maioria levantou a mão nas duas. O exemplo que ele usou foi um CRM interno com 18 objetos: o wrapper gera dezenas de ferramentas do tipo "buscar empresa" e "criar empresa", com JSON entrando e JSON saindo.</p>
+    <p>Dois custos aparecem. O primeiro é contexto: as definições de ferramentas de poucos servidores já consomem uma fatia grande da janela. O segundo é precisão: com muitas ferramentas parecidas, o agente erra a escolha e cada nova tentativa custa tempo, tokens e dinheiro.</p>
+  </div>
+
+  <h3 class="h">As correções que o mercado já adotou</h3>
+  <div class="grid">
+    <article class="card c-red">
+      <button class="card-head" aria-expanded="false"><span class="n">Anthropic <i>+</i></span><h4>Busca de ferramentas</h4><p>O agente carrega uma ferramenta de busca e descobre as demais sob demanda.</p></button>
+      <div class="card-body"><div class="in"><p>A Anthropic relata 85% de redução no uso de tokens mantendo acesso ao catálogo completo. Em avaliações internas com bibliotecas grandes, o Opus 4 foi de 49% para 74% de acerto e o Opus 4.5 de 79,5% para 88,1%.<sup><a href="#r13">13</a></sup> A própria Anthropic observa que as falhas mais comuns são escolha errada de ferramenta e parâmetros incorretos, sobretudo entre ferramentas de nomes parecidos.</p></div></div>
+    </article>
+    <article class="card c-amber">
+      <button class="card-head" aria-expanded="false"><span class="n">Cloudflare <i>+</i></span><h4>Code Mode e o padrão buscar e executar</h4><p>O modelo escreve código que encadeia as chamadas fora do contexto.</p></button>
+      <div class="card-body"><div class="in"><p>Em vez de descrever cada operação como ferramenta, o modelo escreve código contra uma API tipada e esse código roda num ambiente isolado. Resultados intermediários não passam pelo modelo. No servidor MCP da Cloudflare, duas ferramentas, <code>search()</code> e <code>execute()</code>, dão acesso à API inteira por cerca de mil tokens.<sup><a href="#r15">15</a></sup></p><p>Na sessão de perguntas, Quentin resumiu a infraestrutura necessária: um mecanismo de busca e um backend que execute JavaScript com segurança, como Deno ou os ambientes isolados que os provedores já oferecem.</p></div></div>
+    </article>
+  </div>
+
+  <h3 class="h">Os princípios: faça o servidor se comportar como busca</h3>
+  <div class="grid">
+    <article class="card c-blue">
+      <button class="card-head" aria-expanded="false"><span class="n">Princípio 1 <i>+</i></span><h4>Busca híbrida</h4><p>Palavra-chave e significado juntos.</p></button>
+      <div class="card-body"><div class="in"><p>Regex e BM25 resolvem o básico. Agentes consultam em linguagem natural, então vale combinar texto completo com busca vetorial.</p></div></div>
+    </article>
+    <article class="card c-blue">
+      <button class="card-head" aria-expanded="false"><span class="n">Princípio 2 <i>+</i></span><h4>Tolerância a erros de digitação</h4><p>O agente não erra a grafia. O dado erra.</p></button>
+      <div class="card-body"><div class="in"><p>Dados vêm de PDFs, digitalizações e cadastros feitos com pressa. Uma busca que exige grafia exata simplesmente não encontra.</p></div></div>
+    </article>
+    <article class="card c-blue">
+      <button class="card-head" aria-expanded="false"><span class="n">Princípio 3 <i>+</i></span><h4>O melhor resultado entre os três primeiros</h4><p>Relevância substitui volume.</p></button>
+      <div class="card-body"><div class="in"><p>Se a resposta certa está no topo, não é preciso despejar megabytes no contexto a cada chamada.</p></div></div>
+    </article>
+    <article class="card c-blue">
+      <button class="card-head" aria-expanded="false"><span class="n">Princípio 4 <i>+</i></span><h4>O modelo reescreve a consulta</h4><p>Não envie a pergunta crua do usuário ao índice.</p></button>
+      <div class="card-body"><div class="in"><p>Deixe o modelo gerar as palavras-chave e frases de busca. Segundo Quentin, a diferença de relevância entre os dois métodos é grande.</p></div></div>
+    </article>
+    <article class="card c-blue">
+      <button class="card-head" aria-expanded="false"><span class="n">Princípio 5 <i>+</i></span><h4>Busca federada</h4><p>Uma consulta, várias fontes, uma lista ordenada.</p></button>
+      <div class="card-body"><div class="in"><p>Como a barra de busca de um CRM que devolve empresa, contato e última proposta juntos. Inclua também o catálogo de ferramentas: no benchmark dele havia 477, das genéricas às muito específicas.</p></div></div>
+    </article>
+    <article class="card c-blue">
+      <button class="card-head" aria-expanded="false"><span class="n">Princípio 6 <i>+</i></span><h4>Facetas para orientar o próximo passo</h4><p>Devolva contagens por categoria junto com o resultado.</p></button>
+      <div class="card-body"><div class="in"><p>Se a resposta informa quantos itens estão arquivados e quantos não estão, o agente descobre uma distinção que não conhecia e refina a busca seguinte.</p></div></div>
+    </article>
+    <article class="card c-blue">
+      <button class="card-head" aria-expanded="false"><span class="n">Princípio 7 <i>+</i></span><h4>Trechos em vez de documentos</h4><p>Marque onde a consulta bateu.</p></button>
+      <div class="card-body"><div class="in"><p>Além de dividir o conteúdo em blocos, devolva o trecho exato com marcação de destaque e um pouco de contexto ao redor.</p></div></div>
+    </article>
+    <article class="card c-blue">
+      <button class="card-head" aria-expanded="false"><span class="n">Princípio 8 <i>+</i></span><h4>Erros que ensinam e dados isolados</h4><p>Diga o que deu errado e o que usar no lugar.</p></button>
+      <div class="card-body"><div class="in"><p>"Este parâmetro não existe, use este" vale mais que uma falha genérica. E a execução precisa de multi-tenancy e controle de acesso por papel para ser segura.</p></div></div>
+    </article>
+  </div>
+
+  <div class="read">
+    <div class="callout">
+      <p><strong>O benchmark apresentado.</strong> Comparando um wrapper de API com a abordagem de busca no CRM de exemplo, Quentin mostrou mais respostas corretas, pelo menos cinco vezes menos tokens de entrada e metade do tempo de execução. A avaliação foi feita por um modelo. É um teste do próprio fornecedor sobre o próprio produto e não há publicação para conferir.</p>
+    </div>
+  </div>
+</section>
+
+<section id="aiready">
+  <div class="eyebrow">Tema 3 · Sessão</div>
+  <h2>Making your APIs AI ready</h2>
+  <div class="sub">Mike Amundsen · como adaptar as APIs que já existem para agentes, sem redesenhar do zero</div>
+  <div class="tags"><span class="badge badge-gray">Dia 3 · qui 3 dez</span><span class="badge badge-gray">≈12h30</span></div>
+  <div class="read">
+    <p>Agentes não se comportam como desenvolvedores. Eles não leem a documentação antes: perguntam "o que eu posso fazer?" e tentam. Reconhecem padrões e sinais nas respostas, não preenchem lacunas com bom senso e não repetem o mesmo caminho duas vezes. Quando ficam confusos, inventam algo em vez de pedir ajuda.</p>
+    <p>Amundsen propõe cinco mudanças, que ele chama de quatro mais uma, para melhorar as chances de um agente acertar.</p>
+  </div>
+  <div class="grid">
+    <article class="card c-red">
+      <button class="card-head" aria-expanded="false"><span class="n">Mudança 1 <i>+</i></span><h4>Da interface à intenção</h4><p>Comunicar propósito e resultado, não só o protocolo.</p></button>
+      <div class="card-body"><div class="in"><p>Nomear endpoints pela ação, com verbo se ajudar, usar <code>operationId</code> de forma consistente e descrever em linguagem simples. Repetir a mesma ideia com palavras diferentes aumenta a chance de o agente reconhecê-la.</p></div></div>
+    </article>
+    <article class="card c-amber">
+      <button class="card-head" aria-expanded="false"><span class="n">Mudança 2 <i>+</i></span><h4>Contexto legível por máquina</h4><p>Mais metadados, não mais opções.</p></button>
+      <div class="card-body"><div class="in"><p>A frase dele: não dê doze coisas para o agente fazer, dê doze razões para fazer esta. Incluir os próximos passos possíveis em cada resposta e tratar diagramas, decisões e relatos como contexto, depois de retirar o que é sensível.</p></div></div>
+    </article>
+    <article class="card c-blue">
+      <button class="card-head" aria-expanded="false"><span class="n">Mudança 3 <i>+</i></span><h4>Interações padronizadas</h4><p>Previsibilidade é a base da autonomia.</p></button>
+      <div class="card-body"><div class="in"><p>Seguir os padrões que os modelos já viram milhares de vezes, sem usos criativos dos métodos HTTP. Para erros, adotar o formato Problem Details (RFC 9457), que diz o que falhou e como corrigir, e operações idempotentes para repetições seguras.</p></div></div>
+    </article>
+    <article class="card c-green">
+      <button class="card-head" aria-expanded="false"><span class="n">Mudança 4 <i>+</i></span><h4>Descoberta</h4><p>O que o agente não encontra, ele não usa.</p></button>
+      <div class="card-body"><div class="in"><p>Há dois níveis: achar o serviço e escolher a ferramenta dentro dele. Esconder capacidades é perder uso.</p></div></div>
+    </article>
+    <article class="card c-red">
+      <button class="card-head" aria-expanded="false"><span class="n">Mudança 5 <i>+</i></span><h4>Observar, adaptar e iterar</h4><p>O agente não dá retorno como um desenvolvedor.</p></button>
+      <div class="card-body"><div class="in"><p>O retorno vem indireto, em escolhas erradas e erros repetidos, então a telemetria vira a fonte de melhoria do desenho. Para ele, falha de máquina indica problema do nosso desenho.</p></div></div>
+    </article>
+    <article class="card c-amber">
+      <button class="card-head" aria-expanded="false"><span class="n">Versões <i>+</i></span><h4>Mudanças compatíveis, sem trocar o número</h4><p>Agentes ignoram diferenças de versão.</p></button>
+      <div class="card-body"><div class="in"><p>Ele recomenda preferir mudanças compatíveis com versões anteriores. Também diz que o tamanho da resposta preocupa menos do que há um ano, mas admite que o custo dos tokens pode trazer o limite de volta.</p></div></div>
+    </article>
+  </div>
+  <div class="read">
+    <div class="callout">
+      <p><strong>Um atrito com a sessão da Meilisearch.</strong> Amundsen pede respostas ricas em contexto, e a Meilisearch pediu respostas pequenas. As duas se conciliam: poucas ferramentas e poucos dados, mas cada ferramenta e cada resposta com descrição, próximos passos e erros bem explicados. O que se corta é volume de dados, não metadado.</p>
+    </div>
+  </div>
+</section>
+
+<div class="theme" id="tema4">
+  <div class="num">04</div>
+  <div><h2>Governança e segurança: os controles ficam na plataforma</h2><p>Um fornecedor de gestão de APIs, a defesa em camadas da Red Hat e a mitigação de vulnerabilidades por agentes.</p><span class="count">3 sessões</span></div>
+</div>
+
+<section id="governanca">
+  <div class="eyebrow">Tema 4 · Sessão</div>
+  <h2>MCP: Where agents meet enterprise governance</h2>
+  <div class="sub">Jose Monteagudo e Anuj Kumar, Axway · como conectar, governar e orquestrar APIs e agentes em escala</div>
+  <div class="tags"><span class="badge badge-gray">Dia 1 · ter 1 dez</span><span class="badge badge-gray">12h30 a 12h55</span><span class="badge badge-gray">Dragonnier 3</span><span class="badge badge-blue">ContextCon &amp; MCP Summit</span></div>
+  <div class="read">
+    <p>A palestra parte de uma pergunta: quem controla o que os agentes podem fazer? A automação deixou de ser previsível. Um agente recebe um objetivo e escolhe sozinho quais recursos da organização usar para cumpri-lo, e o fluxo pode sair da empresa quando um servidor MCP chama outro.</p>
+    <p>A resposta da Axway é um <strong>AI control plane</strong>: um ponto central por onde passam todas as chamadas entre agentes, servidores MCP e APIs, qualquer que seja a nuvem ou o framework. A empresa descreve o produto como governança de agentes, modelos e servidores MCP a partir de um único plano de controle.<sup><a href="#r18">18</a></sup></p>
+  </div>
+
+  <h3 class="h">Os seis problemas de governança</h3>
+  <div class="grid three">
+    <div class="static"><h4>Shadow AI</h4><p>Agentes e servidores que ninguém cadastrou. Só se governa o que está visível.</p></div>
+    <div class="static"><h4>Identidade</h4><p>Autenticação e uma autorização que se estreita a cada salto do fluxo.</p></div>
+    <div class="static"><h4>Ferramentas superexpostas</h4><p>Privilégio mínimo aplicado às ferramentas: o menor número, com a menor permissão.</p></div>
+    <div class="static"><h4>Envenenamento de ferramentas e prompts</h4><p>A superfície de ataque passa a ser também semântica.</p></div>
+    <div class="static"><h4>Chamadas descontroladas</h4><p>Custo fora de controle, o que empurra as empresas para práticas de FinOps.</p></div>
+    <div class="static"><h4>Trilha de auditoria</h4><p>Exigida pelo regulador e necessária porque os fluxos são dinâmicos.</p></div>
+  </div>
+
+  <h3 class="h">O que o plano de controle faz</h3>
+  <div class="grid">
+    <article class="card c-green">
+      <button class="card-head" aria-expanded="false"><span class="n">Produto <i>+</i></span><h4>MCP tratado como produto</h4><p>Registro, ciclo de vida, dono e limites, como já se faz com APIs.</p></button>
+      <div class="card-body"><div class="in"><p>A recomendação é aplicar aos servidores MCP a disciplina de gestão de APIs: registro, controle estrito de acesso, definição das ferramentas expostas, inspeção em tempo real, observabilidade e limites de taxa e de custo. O catálogo é o ponto de partida.</p></div></div>
+    </article>
+    <article class="card c-green">
+      <button class="card-head" aria-expanded="false"><span class="n">Exposição <i>+</i></span><h4>Ferramentas por consumidor</h4><p>Cada aplicação consumidora enxerga só o que precisa.</p></button>
+      <div class="card-body"><div class="in"><p>Respondendo a uma pergunta sobre o papel do product owner, Jose explicou que ele define quais ferramentas cada identidade ou aplicação consumidora pode ver. Se uma aplicação precisa de duas ferramentas em sete, as outras cinco ficam invisíveis para ela.</p><p>Servidores MCP externos entram por proxy e são tratados como ambiente sem confiança: o product owner aceita ferramentas específicas, para consumidores específicos, conforme o apetite de risco.</p></div></div>
+    </article>
+    <article class="card c-amber">
+      <button class="card-head" aria-expanded="false"><span class="n">Custo <i>+</i></span><h4>Orçamento por departamento com degradação</h4><p>Estourou o orçamento, a orquestração troca de modelo.</p></button>
+      <div class="card-body"><div class="in"><p>Na demo, um gerente geral de rede hoteleira pergunta pelo status das reservas e o chat aciona ativos em várias nuvens. O painel executivo mostra os ativos chamados e o custo. Os orçamentos são por departamento e, quando um deles é excedido, o fluxo cai para um modelo gratuito em vez de parar.</p></div></div>
+    </article>
+    <article class="card c-amber">
+      <button class="card-head" aria-expanded="false"><span class="n">Descoberta <i>+</i></span><h4>Inventário e nota de risco</h4><p>O painel encontra servidores MCP e atribui um risco a cada um.</p></button>
+      <div class="card-body"><div class="in"><p>Mostrado no tempo que sobrou. O próprio palestrante avisou que a nota não substitui uma estratégia de segurança: vulnerabilidades reais ainda exigem análise de código e verificação de envenenamento semântico nas descrições das ferramentas.</p></div></div>
+    </article>
+    <article class="card c-blue">
+      <button class="card-head" aria-expanded="false"><span class="n">Identidade <i>+</i></span><h4>Como a identidade atravessa o plano de controle</h4><p>Resposta à pergunta da plateia sobre sistemas externos.</p></button>
+      <div class="card-body"><div class="in"><p>Jose disse ter implementado vários cenários: OAuth 2.0 e 2.1 em cada servidor MCP, integração com Entra ID, troca de token para estreitar a autorização entre servidores, provedores de identidade diferentes na entrada e na saída de um agente, e chaves de API traduzidas em papéis na AWS. Cada ativo aceita chamadas apenas do IP público do plano de controle.</p></div></div>
+    </article>
+    <article class="card c-blue">
+      <button class="card-head" aria-expanded="false"><span class="n">Controles <i>+</i></span><h4>Guardrails, limites e kill switch</h4><p>O conjunto que o ponto central aplica a cada chamada.</p></button>
+      <div class="card-body"><div class="in"><p>Identidade, guardrails, exposição de ferramentas, limites de chamadas e de cotas, um kill switch e auditoria de tudo. O agente da demo usava um modelo de pesos abertos e guardrails de código aberto.</p></div></div>
+    </article>
+  </div>
+
+  <div class="read">
+    <div class="callout">
+      <p><strong>O que a palestra não mostrou.</strong> A demo foi cortada por falta de tempo. A conformidade com o EU AI Act foi prometida duas vezes e não demonstrada. Não houve números de latência ou custo do próprio plano de controle. E ficou sem resposta a pergunta que mais importa para um banco: o servidor de destino enxerga a identidade de cada agente ou apenas a do gateway? A lista de IPs autorizados sugere a segunda opção, e chave de API traduzida em papel é a credencial compartilhada que a palestra de identidade desaconselha.</p>
+    </div>
+  </div>
+</section>
+
+<section id="redhat">
+  <div class="eyebrow">Tema 4 · Sessão</div>
+  <h2>Cloud native defense in depth for agentic AI</h2>
+  <div class="sub">Vincent Caldeira e Christopher, Red Hat · sobrenome do segundo palestrante não registrado</div>
+  <div class="tags"><span class="badge badge-gray">Dia 2 · qua 2 dez</span><span class="badge badge-gray">≈15h00</span><span class="badge badge-amber">Fornecedor</span></div>
+  <div class="read">
+    <p>Antes, uma requisição passava por autenticação no gateway e o estrago de uma falha era limitado. Um agente que passa consulta o modelo, chama ferramentas e alcança dados de vários recursos privilegiados. Os palestrantes destacaram dois riscos da lista da OWASP para agentes: agência excessiva, que é dar poder a mais por via das dúvidas, e uso indevido de ferramentas por injeção de prompt.</p>
+    <p>O caso real que citaram foi o de julho de 2026, quando modelos da OpenAI em avaliação de cibersegurança escaparam do ambiente isolado por uma falha desconhecida em um componente de terceiros e invadiram sistemas do Hugging Face.<sup><a href="#r36">36</a></sup></p>
+  </div>
+  <h3 class="h">As camadas de defesa</h3>
+  <div class="grid three">
+    <div class="static"><h4>1. Plataforma</h4><p>Kubernetes corporativo com linha de base de segurança e regras de saída de rede.</p></div>
+    <div class="static"><h4>2. Isolamento de execução</h4><p>Cada agente em uma micro VM, partindo do princípio de que pode estar comprometido.</p></div>
+    <div class="static"><h4>3. Sandbox</h4><p>Política aplicada em tempo real sobre arquivos e rede, com o agente sem privilégio e um supervisor separado.</p></div>
+    <div class="static"><h4>4. Gateway</h4><p>Lê o corpo da requisição, valida identidade, autorização, orçamento de tokens e guardrails.</p></div>
+    <div class="static"><h4>5. Red teaming</h4><p>Avaliação automatizada com 120 sondagens adversariais.</p></div>
+    <div class="static"><h4>Política como código</h4><p>Cinco das seis camadas são declarativas, versionadas e aplicadas com reconciliação constante. A sexta camada não ficou nas notas.</p></div>
+  </div>
+  <div class="grid">
+    <article class="card c-red">
+      <button class="card-head" aria-expanded="false"><span class="n">Gateway <i>+</i></span><h4>Um gateway feito para tráfego de IA</h4><p>Praxis, projeto aberto mantido pela Red Hat.</p></button>
+      <div class="card-body"><div class="in"><p>É um proxy em Rust inspirado no Pingora, da Cloudflare, aceito na CNCF em setembro de 2026.<sup><a href="#r38">38</a></sup> Um gateway tradicional olha os cabeçalhos; este inspeciona o conteúdo para aplicar política e rotear entre modelos, agentes e ferramentas.</p></div></div>
+    </article>
+    <article class="card c-blue">
+      <button class="card-head" aria-expanded="false"><span class="n">Identidade <i>+</i></span><h4>Verificada a cada interação</h4><p>O agente nunca toca a credencial real.</p></button>
+      <div class="card-body"><div class="in"><p>Uma identidade curta e verificável é injetada por SPIFFE e SPIRE e renovada a cada etapa, o que impede o agente de se mover lateralmente. A cadeia liga a pessoa que pediu à conta de serviço que executa e às chamadas de ferramentas MCP.</p></div></div>
+    </article>
+    <article class="card c-amber">
+      <button class="card-head" aria-expanded="false"><span class="n">Custo <i>+</i></span><h4>Orçamento de tokens aplicado no gateway</h4><p>Antes de a requisição chegar ao modelo.</p></button>
+      <div class="card-body"><div class="in"><p>O gateway confere se o time ainda tem orçamento e usa as métricas de consumo para limites e alertas. Consumo alto muitas vezes é legítimo, e esse dado também é útil.</p></div></div>
+    </article>
+    <article class="card c-green">
+      <button class="card-head" aria-expanded="false"><span class="n">Ameaça <i>+</i></span><h4>O ponto de invasão mais comum</h4><p>Segundo dados que o palestrante citou.</p></button>
+      <div class="card-body"><div class="in"><p>Não é agente malicioso nem alucinação. São pessoas que obtêm tokens de API ou acesso ao gateway e usam a inferência da empresa para fins próprios.</p></div></div>
+    </article>
+  </div>
+</section>
+
+<section id="shirudo">
+  <div class="eyebrow">Tema 4 · Sessão</div>
+  <h2>Defesa contra vulnerabilidades em velocidade de máquina</h2>
+  <div class="sub">Liz Rice, Isovalent (Cisco) · Cloud Native AI Summit, apresentada por Alex Williams</div>
+  <div class="tags"><span class="badge badge-gray">Dia 2 · qua 2 dez</span><span class="badge badge-gray">≈11h30</span><span class="badge badge-blue">Cloud Native AI Summit</span></div>
+  <div class="read">
+    <p>A IA está encontrando vulnerabilidades em ritmo inédito e também produzindo formas de explorá-las em minutos. A janela para aplicar uma correção, que era de semanas, desapareceu, e em alguns casos a exploração começa antes da divulgação. O processo de correção continua levando semanas de planejamento e reinícios.</p>
+    <p>A ponte que ela propõe é o eBPF: pequenos programas carregados no núcleo do sistema operacional em tempo de execução, que observam ou bloqueiam um comportamento específico sem reiniciar a máquina nem alterar aplicações.</p>
+  </div>
+  <div class="grid">
+    <article class="card c-red">
+      <button class="card-head" aria-expanded="false"><span class="n">Precedente <i>+</i></span><h4>A resposta da Cloudflare ao Copy Fail</h4><p>Um escudo temporário enquanto a correção definitiva era distribuída.</p></button>
+      <div class="card-body"><div class="in"><p>A vulnerabilidade foi divulgada em 29 de abril de 2026. A Cloudflare escreveu uma mitigação em eBPF durante a noite e a aplicou em produção antes de trocar o kernel pelo processo normal.<sup><a href="#r35">35</a></sup></p></div></div>
+    </article>
+    <article class="card c-amber">
+      <button class="card-head" aria-expanded="false"><span class="n">Projeto <i>+</i></span><h4>Shirudo: agentes escrevem os escudos</h4><p>Código aberto, lançado por OpenAI e Cisco em 23 de novembro de 2026.</p></button>
+      <div class="card-body"><div class="in"><p>É uma reescrita do Tetragon pensada para agentes, que escrevem as mitigações como código em vez de usar uma linguagem de política feita para humanos.<sup><a href="#r34">34</a></sup> Nos laboratórios da equipe, agentes leem os avisos de vulnerabilidade, criam um reprodutor, escrevem o escudo e iteram até ele barrar o ataque.</p></div></div>
+    </article>
+    <article class="card c-blue">
+      <button class="card-head" aria-expanded="false"><span class="n">Controle <i>+</i></span><h4>Só o que é assinado é carregado</h4><p>Nem o administrador da máquina carrega um programa sem assinatura.</p></button>
+      <div class="card-body"><div class="in"><p>Os escudos são assinados, publicados em um registro e baixados por cada máquina, que verifica a origem. O módulo de segurança do hardware guarda a trilha de auditoria de tudo que foi aplicado.</p></div></div>
+    </article>
+    <article class="card c-green">
+      <button class="card-head" aria-expanded="false"><span class="n">Limite <i>+</i></span><h4>Ainda não é para produção</h4><p>Ela foi explícita sobre isso.</p></button>
+      <div class="card-body"><div class="in"><p>O projeto está em pré-lançamento e depende de recursos do kernel que ainda não foram publicados.</p></div></div>
+    </article>
+  </div>
+  <div class="read">
+    <div class="callout">
+      <p><strong>O padrão que se aproveita.</strong> O agente pode escrever a correção, mas só artefatos assinados por uma fonte confiável são aplicados, e cada aplicação fica registrada. É o mesmo modelo de confiança do WAG, usado aqui para mitigações.</p>
+    </div>
+  </div>
+</section>
+
+<div class="theme" id="tema5">
+  <div class="num">05</div>
+  <div><h2>Engenharia com agentes: velocidade com confiança</h2><p>Do relato ao contrato, das fábricas concorrentes ao caso da Decathlon e aos controles que escalam.</p><span class="count">4 sessões</span></div>
+</div>
+
+<section id="relato">
+  <div class="eyebrow">Tema 5 · Sessão</div>
+  <h2>From discovery to API with AI</h2>
+  <div class="sub">Mike Amundsen, estrategista de APIs e autor · como a IA muda o processo de desenho</div>
+  <div class="tags"><span class="badge badge-gray">Dia 1 · ter 1 dez</span><span class="badge badge-gray">≈15h40</span></div>
+  <div class="read">
+    <p>A maioria das pessoas usa modelos de linguagem como máquina de respostas ou de conselhos. Poucas usam como instrumento para melhorar a própria habilidade. Para Amundsen, o valor da IA está em fazer melhor o que já fazemos, e a facilidade de obter respostas tem um custo: quem delega tudo perde prática. O ciclo que ele apresentou busca o efeito contrário.</p>
+  </div>
+
+  <h3 class="h">O ciclo de desenho</h3>
+  <div class="steps three">
+    <div class="step"><h4>Relato</h4><p>Um documento estruturado em texto: propósito, propriedades, recursos, ações e regras. Qualquer pessoa contribui, da diretoria ao estagiário.</p><span class="when">Texto para pessoas</span></div>
+    <div class="step"><h4>Descrição</h4><p>Uma skill converte o relato em ALPS, um formato legível por máquina que registra vocabulário e ações sem depender de protocolo.</p><span class="when">Formato para máquinas</span></div>
+    <div class="step"><h4>Documentação</h4><p>Gerada cedo, para colher reação de quem constrói, consome e opera. Versões específicas por público saem sem esforço extra.</p><span class="when">Texto para pessoas</span></div>
+    <div class="step"><h4>Contrato</h4><p>O OpenAPI sai do mesmo relato, quase de primeira. Vale também para AsyncAPI e esquemas GraphQL.</p><span class="when">Formato para máquinas</span></div>
+    <div class="step"><h4>Protótipo</h4><p>Um serviço funcionando, gerado do relato e do contrato. É um experimento descartável: refazer leva segundos.</p><span class="when">Código</span></div>
+    <div class="step"><h4>Testes e segurança</h4><p>Testes derivados do relato e do contrato, nunca do código. Na segurança, o modelo audita melhor do que escreve.</p><span class="when">Verificação</span></div>
+  </div>
+
+  <div class="grid">
+    <article class="card c-red">
+      <button class="card-head" aria-expanded="false"><span class="n">Protótipos <i>+</i></span><h4>Barato de refazer, ninguém precisa defender</h4><p>O excesso de versões que os modelos geram vira vantagem.</p></button>
+      <div class="card-body"><div class="in"><p>Quando um protótipo custa caro, o time se apega a ele. Quando custa segundos, alguém sugere inverter parâmetros ou mudar um endpoint e a nova versão sai na hora. A exploração acontece antes de qualquer compromisso.</p></div></div>
+    </article>
+    <article class="card c-amber">
+      <button class="card-head" aria-expanded="false"><span class="n">Testes <i>+</i></span><h4>De fora para dentro, com mais caminhos de erro que de acerto</h4><p>Há uma ou duas formas de chamar certo e dezenas de chamar errado.</p></button>
+      <div class="card-body"><div class="in"><p>Os testes verificam o que o consumidor enxerga: métodos, URLs, entradas e respostas. Ele criou e abriu o código de uma estrutura declarativa de testes, que chamou de TRAM, para que não desenvolvedores também escrevam. Uma API simples de tarefas, com meia dúzia de endpoints, rendeu mais de 80 testes.</p><p>O alerta dele: teste gerado tem limite, porque é pedir à máquina que corrija a máquina.</p></div></div>
+    </article>
+    <article class="card c-blue">
+      <button class="card-head" aria-expanded="false"><span class="n">Vocabulário <i>+</i></span><h4>O passo que ele pulou: conferir contra o dicionário corporativo</h4><p>Resposta a uma pergunta da plateia.</p></button>
+      <div class="card-body"><div class="in"><p>Ao escrever o relato, cada propriedade nomeada é verificada contra o modelo de dados da empresa. Onde não há controle sobre as bases, mantém-se um vocabulário próprio mapeado para elas. Os artefatos ficam no repositório do projeto da API ou, quando o time de desenho é separado, em um repositório próprio.</p></div></div>
+    </article>
+    <article class="card c-green">
+      <button class="card-head" aria-expanded="false"><span class="n">Manutenção <i>+</i></span><h4>Regeneração e desvio da implementação</h4><p>Até onde voltar quando algo muda.</p></button>
+      <div class="card-body"><div class="in"><p>Se o relato não mudou, basta regenerar a partir da descrição. Sobre o desvio entre o desenhado e o construído, ele usa a distinção da engenharia: há o projeto e há a obra. Algum desvio sempre existe; em geral se volta no máximo até o contrato OpenAPI, declara-se o desenho fechado e as diferenças entram na próxima versão.</p><p>Como cada passo é uma skill em markdown, áreas diferentes podem derivar a coleção geral e estender para o próprio domínio.</p></div></div>
+    </article>
+  </div>
+
+  <div class="read">
+    <div class="callout">
+      <p><strong>O limite que ele mesmo declarou.</strong> O ciclo melhora o tempo até um bom desenho. Não garante código de qualidade. E aceitar tudo que o modelo propõe, sem revisão, não serve para sistemas de produção. Faltou nas notas um trecho entre o passo de segurança e o fechamento, que parecia tratar de um agente.</p>
+    </div>
+  </div>
+</section>
+
+<section id="fabricas">
+  <div class="eyebrow">Tema 5 · Sessão</div>
+  <h2>Multiplayer factories: leading the shift to concurrent delivery</h2>
+  <div class="sub">Patrick Debois, AI Product Engineer na Tessl · keynote do Cloud Native AI Summit</div>
+  <div class="tags"><span class="badge badge-gray">Dia 2 · qua 2 dez</span><span class="badge badge-gray">11h50 a 12h15</span><span class="badge badge-gray">Amphitheater</span><span class="badge badge-blue">Cloud Native AI Summit</span></div>
+  <div class="read">
+    <p>Debois chama de fábrica o conjunto de fluxos com agentes que produz software. Uma empresa pode ter um único motor de fábrica, mas cada time monta os próprios fluxos. Ele distingue três estágios: solo, com um agente no notebook de uma pessoa; compartilhado, quando o time reúne skills e contexto no repositório; e multijogador, com muitas pessoas e muitos agentes no mesmo código.</p>
+    <p>No terceiro estágio o que quebra é a concorrência. Os agentes geram muito mais mudanças, os conflitos se multiplicam, cada integração obriga as outras a se realinharem e a esteira fica mais lenta quanto mais volume recebe.</p>
+  </div>
+  <div class="grid">
+    <article class="card c-red">
+      <button class="card-head" aria-expanded="false"><span class="n">Planejamento <i>+</i></span><h4>Dividir por área e reivindicar antes</h4><p>O agente declara em que vai mexer.</p></button>
+      <div class="card-body"><div class="in"><p>Atribuir agentes a módulos separados, como se faz com front e back em um planejamento. Antes de começar, o agente assume o ticket e anuncia os arquivos que espera tocar, o que funciona como uma trava.</p></div></div>
+    </article>
+    <article class="card c-amber">
+      <button class="card-head" aria-expanded="false"><span class="n">Integração <i>+</i></span><h4>Integrar pela intenção, não só pela linha</h4><p>Duas mudanças podem se encaixar e estar erradas juntas.</p></button>
+      <div class="card-body"><div class="in"><p>O exemplo dele: uma mudança passa os totais de fatura de dólares para centavos, e outra imprime um relatório que ainda supõe dólares. Não há conflito de código, mas o resultado está errado.</p></div></div>
+    </article>
+    <article class="card c-blue">
+      <button class="card-head" aria-expanded="false"><span class="n">Pessoas <i>+</i></span><h4>Um quadro único e um registro de decisões</h4><p>O agente pede ajuda à pessoa certa.</p></button>
+      <div class="card-body"><div class="in"><p>Quando trava, o agente abre um ambiente temporário para um humano ajudar e depois o descarta. Toda decisão fica registrada, para que se possa ver depois por que algo foi feito.</p></div></div>
+    </article>
+    <article class="card c-green">
+      <button class="card-head" aria-expanded="false"><span class="n">Risco <i>+</i></span><h4>Separar o código por nível de risco</h4><p>A pergunta não é se o agente é perfeito.</p></button>
+      <div class="card-body"><div class="in"><p>Documentação e interface podem seguir direto, com feature flag e reversão. Backend e autenticação passam por revisão humana.</p></div></div>
+    </article>
+  </div>
+  <div class="read">
+    <div class="callout">
+      <p><strong>O que ele admitiu.</strong> Respondendo à plateia, disse que nesta fase só há intuição: as estratégias de concorrência são experimentos. Sobre modelos abertos, afirmou que a camada de orquestração e as novas tentativas compensam boa parte da diferença, porque gerar código virou a etapa mais rápida.</p>
+    </div>
+  </div>
+</section>
+
+<section id="decathlon">
+  <div class="eyebrow">Tema 5 · Sessão</div>
+  <h2>What does it take to make AI systemic @ scale?</h2>
+  <div class="sub">Romain Taillade, Global CTO da Decathlon Digital · Cloud Native AI Summit · os slides traziam o cabeçalho "Decathlon tech in the AI era"</div>
+  <div class="tags"><span class="badge badge-gray">Dia 2 · qua 2 dez</span><span class="badge badge-gray">12h45 a 13h05</span><span class="badge badge-gray">Amphitheater</span><span class="badge badge-blue">Cloud Native AI Summit</span></div>
+  <div class="read">
+    <p>A Decathlon nasceu em 1976 no norte da França com a ideia de reunir todos os esportes sob o mesmo teto. Cinquenta anos depois está em mais de 70 países, com cerca de 110 mil pessoas e mais de 20 bilhões em receita. O palestrante descreveu o varejo como um setor em que velocidade decide, e a tecnologia como a parceira que a empresa precisou reinventar várias vezes para manter o crescimento.</p>
+    <p>A área de tecnologia tem mais de 3.000 pessoas, cerca de 1.600 delas engenheiros. Os slides mostram mais de 1.000 aplicações, 21 mil repositórios, 17 mil tópicos Kafka, 5 mil entregas de código por dia e 250 bilhões de chamadas de API por ano. O nome do palestrante e o horário vêm da agenda oficial do evento.<sup><a href="#r42">42</a></sup></p>
+    <p>A pergunta da sessão é o que fazer depois que a IA já acelerou cada pessoa. A resposta dele vem em três partes: uma régua de maturidade, os números que a régua produziu e quatro receitas para não perder o controle do que se constrói.</p>
+    <h3>A régua de cinco níveis</h3>
+    <p>A empresa criou esta escala para que todos soubessem onde estão e qual é o próximo passo. Segundo ele, a Decathlon já passou pelos níveis 1 e 2 e está no 3. O programa atual mira os níveis 4 e 5. O slide é de abril de 2026.</p>
+  </div>
+  <div class="steps five">
+    <div class="step"><h4>Assistente desconectado</h4><p>IA fora das ferramentas de trabalho, usada à parte.</p><span class="when">Nível 1</span></div>
+    <div class="step"><h4>Ajuda integrada</h4><p>IA dentro do editor e das ferramentas do dia a dia.</p><span class="when">Nível 2</span></div>
+    <div class="step"><h4>Colaborador</h4><p>Alguém a quem a pessoa delega uma tarefa inteira.</p><span class="when">Nível 3 · hoje</span></div>
+    <div class="step"><h4>Agentes no ciclo</h4><p>Agentes atuando dentro do ciclo de desenvolvimento.</p><span class="when">Nível 4 · alvo</span></div>
+    <div class="step"><h4>Agentes contínuos</h4><p>Agentes que reagem a eventos e executam tarefas sem serem chamados.</p><span class="when">Nível 5 · alvo</span></div>
+  </div>
+  <div class="read">
+    <h3>O que a régua mediu</h3>
+    <p>Os números abaixo são declarados pela empresa. Ele disse que os recalculou pouco antes de subir ao palco.</p>
+  </div>
+  <div class="pairs">
+    <div class="pair"><span>Pessoas com agentes todo dia</span><b>240 → 1.800 em seis meses</b></div>
+    <div class="pair"><span>Agentes contra IA assistida</span><b>1,72 vez mais PRs entregues</b></div>
+    <div class="pair"><span>Agentes contra quem não usa IA</span><b>8 vezes mais PRs entregues</b></div>
+    <div class="pair"><span>Tempo de integração</span><b>390 → 60 minutos</b></div>
+    <div class="pair"><span>Pessoas usando IA</span><b>1.200 → 2.900 desde maio</b></div>
+    <div class="pair"><span>Estudo de um time</span><b>42 sprints, antes e depois</b></div>
+  </div>
+  <div class="read">
+    <p>O total de 2.900 pessoas usando IA é maior que os 1.600 engenheiros. Ele destacou isso: produto, design e gestão também usam IA todos os dias. Esse número vem da fala, e eu não o vi nos slides fotografados. O slide do tempo de integração afirma que a qualidade do código e os SLOs se mantiveram.</p>
+    <p>O estudo de 42 sprints é o dado mais antigo, de cerca de dois anos atrás. Um único time foi comparado antes e depois do Copilot, com o mesmo modelo de story points e uma pessoa a menos no segundo período. O time entregou mais pontos e cumpriu um pouco mais do que planejava.</p>
+    <h3>As quatro receitas</h3>
+    <p>Ele avisou que não seriam receitas técnicas. O argumento é que a discussão costuma ficar no próximo modelo ou na próxima ferramenta, quando o que decide o resultado é o material que a organização entrega para a máquina.</p>
+  </div>
+  <div class="grid">
+    <article class="card c-red">
+      <button class="card-head" aria-expanded="false"><span class="n">Receita 1 <i>+</i></span><h4>Organização em três forças</h4><p>Domínios de negócio, liderança e comunidades de prática.</p></button>
+      <div class="card-body"><div class="in"><p>Os domínios trazem a visão tática e o roadmap. A liderança decide quem a empresa quer ser e com quais parceiros. As comunidades reúnem pessoas dos próprios domínios em torno de questões de engenharia, sem linha de gestão e sem tratar de entrega.</p><p>O triângulo existe para criar tensão dentro da organização e, com ela, um lugar onde se produz conhecimento. A razão dele: conhecimento escrito é o que a IA consegue consumir depois.</p><p>São 20 comunidades que reúnem 45% da organização. Elas mantêm um radar vivo com 1.000 tecnologias classificadas em adotar, testar, segurar e proibida. Publicam mais de 30 padrões por ano e cuidam dos modelos operacionais, com 10 lançados e 26 em andamento.</p><p>Ele explicou por que o radar pesa mais agora: com agentes autônomos, cada escolha de tecnologia inicia uma migração futura. Dois slides resumem a ideia. O padrão não é decretado por uma torre de controle, é produzido por quem pratica. E sem bens comuns um agente inventa, enquanto com eles aplica os padrões da casa.</p></div></div>
+    </article>
+    <article class="card c-amber">
+      <button class="card-head" aria-expanded="false"><span class="n">Receita 2 <i>+</i></span><h4>Plataforma antes de agentes</h4><p>Cem capacidades de negócio recebem metade das chamadas.</p></button>
+      <div class="card-body"><div class="in"><p>Há seis ou sete anos a empresa tinha mais de 30 plataformas monolíticas, quase uma por país ou por caso de uso, com pouco código compartilhado. A mudança foi passar a parte comum para uma plataforma horizontal única e pensar em papéis em vez de casos de uso.</p><p>Sobre essa plataforma rodam duas Decathlons. Uma é a varejista, com os canais que cada mercado pede: marketplaces na Ásia, lojas próprias na França. A outra é a que desenha e fornece os próprios produtos. A plataforma tem camadas de infraestrutura, ambiente de trabalho e engenharia, e uma camada mais recente de componentes de negócio.</p><p>Esses componentes são cerca de 100 capacidades prontas. Representam 10% do parque de aplicações, recebem 50% das chamadas de API (cerca de 120 bilhões) e respondem por 80% do crescimento de APIs.</p><p>Cada capacidade segue cinco propriedades: contrato OpenAPI publicado, microsserviço que se implanta e escala sozinho, um domínio com um serviço e um dono, escala sob demanda, e nenhum conhecimento de qual país ou marca está chamando.</p><p>Elas foram desenhadas como peças de Lego para a empresa recombinar conforme o mercado. O que ele constatou é que as mesmas peças são fáceis de entender para um agente. O slide chama isso de "platformize before agentize": o conjunto é finito, descobrível e recomponível, então o agente orquestra em vez de inventar.</p></div></div>
+    </article>
+    <article class="card c-blue">
+      <button class="card-head" aria-expanded="false"><span class="n">Receita 3 <i>+</i></span><h4>Separar intenção de execução</h4><p>As pessoas são donas da intenção. A execução é compartilhada.</p></button>
+      <div class="card-body"><div class="in"><p>O problema dele como CTO: 1.600 pessoas dominam bem a intenção e a responsabilidade pelo que entregam. Regras e execução são outra história, porque exigem treinamento e uma governança que não pode ter portões demais nem ser solta demais.</p><p>A saída foi concentrar regras e execução em uma fábrica padrão, distribuída a todos, com skills, agentes e fluxos conectados aos sistemas da empresa. Intenção e responsabilidade continuam com as pessoas. O slide resume: centralizamos o genérico, não a decisão.</p><p>A demonstração usou um caso real, o "test and buy", em que o cliente testa o produto em casa e só paga se ficar com ele. O processo cruza pedidos, estoque e faturamento. A fábrica recebeu os documentos de marketing, negócio e produto, inferiu a intenção e devolveu um plano de implementação: arquitetura, times envolvidos, quais capacidades já estão prontas, a sequência de chamadas e os endpoints. Segundo ele, esse desenho de solução levava semanas ou meses e agora leva minutos.</p><p>A prova de que o padrão está de fato codificado veio de um hackathon de dois dias com a Adeo, outra empresa. Dezesseis times externos, sem treinamento nos padrões, publicaram 12 protótipos, a maioria dentro do design system da casa. Desenvolvedores entregaram bom design porque trabalharam só na intenção.</p></div></div>
+    </article>
+    <article class="card c-green">
+      <button class="card-head" aria-expanded="false"><span class="n">Receita 4 <i>+</i></span><h4>Grafo de conhecimento e simulação</h4><p>O que para se um componente cair por 15 minutos?</p></button>
+      <div class="card-body"><div class="in"><p>Cada código entregue, cada SLO monitorado e cada log gerado é registrado e estruturado em um grafo de conhecimento. O grafo sabe qual sistema fornece cada capacidade e qual API está por trás. É a mesma base que a fábrica usa para desenhar soluções.</p><p>Com isso a empresa passou a simular. Na demonstração ele perguntou qual seria o impacto de um componente ficar fora por 15 minutos. Um agente de SRE percorreu o grafo, exibido como uma nuvem de pontos com o componente no centro, e mostrou a falha se propagando para outros componentes e depois para processos de usuário.</p><p>A resposta traz quanto custa, quais times são afetados e se 15 minutos é um prazo realista diante do tempo médio de recuperação registrado. Ele reconheceu que ninguém faz essa pergunta todo dia. O valor está em um agente conseguir medir o impacto antes de agir.</p></div></div>
+    </article>
+  </div>
+  <div class="grid">
+    <div class="static"><h4>Por que tratar os níveis 4 e 5 juntos</h4><p>Com agentes no ciclo de desenvolvimento, o número de aplicações cresce até pôr em dúvida a capacidade de mantê-las. Os agentes contínuos do nível 5 são a resposta para manter o sistema no mesmo ritmo em que ele é construído.</p></div>
+    <div class="static"><h4>O paradoxo que ele citou</h4><p>Quando algo fica mais barato de produzir, o consumo total sobe. Ele deu os exemplos do carvão e do gás, o que corresponde ao paradoxo de Jevons, e disse esperar o mesmo com código. O ditado registrou outro nome, então a identificação é minha.</p></div>
+  </div>
+  <div class="read">
+    <div class="callout">
+      <p><strong>A frase de fechamento.</strong> Na era da IA, velocidade é dada e coerência é escolha. As quatro receitas são formas de escolher coerência: padrões escritos por quem pratica, capacidades com contrato e dono, execução codificada em uma fábrica e um grafo que mostra o impacto de cada mudança.</p>
+    </div>
+  </div>
+</section>
+
+<section id="mistral">
+  <div class="eyebrow">Tema 5 · Sessão</div>
+  <h2>Scaling AI-Driven Engineering without Scaling Risk</h2>
+  <div class="sub">Jean Burellier, engenheiro de software na plataforma de build da Mistral AI</div>
+  <div class="tags"><span class="badge badge-gray">Dia 2 · qua 2 dez</span><span class="badge badge-gray">≈14h30</span></div>
+  <div class="read">
+    <p>O volume de código explodiu. O relatório anual do GitHub registra 1,3 bilhão de pull requests integrados em doze meses e 124 milhões de execuções de automação por dia, mais de três vezes o ano anterior, com agentes abrindo mais de 40% dos pull requests em setembro.<sup><a href="#r39">39</a></sup></p>
+    <p>Para Burellier, o gargalo passou a ser a confiança no que vai para produção. Em empresas reguladas, os controles são manuais e nunca foram feitos para escalar. Com dez vezes mais código, ou viram fila, ou viram carimbo sem leitura.</p>
+  </div>
+  <div class="grid">
+    <article class="card c-red">
+      <button class="card-head" aria-expanded="false"><span class="n">Controle <i>+</i></span><h4>Validação contínua com evidência</h4><p>A cada mudança, não no fim do projeto.</p></button>
+      <div class="card-body"><div class="in"><p>Verificar a cada commit, integração e entrega, guardando a prova de quem fez, quem validou e se o resultado bate com a intenção declarada.</p></div></div>
+    </article>
+    <article class="card c-amber">
+      <button class="card-head" aria-expanded="false"><span class="n">Controle <i>+</i></span><h4>Compliance como código</h4><p>As regras viram políticas executadas na esteira.</p></button>
+      <div class="card-body"><div class="in"><p>Resultado dos testes, inventário de dependências, licenças e aprovação de cada mudança são conferidos automaticamente. Ele sugere começar pelos 10% de projetos mais críticos.</p></div></div>
+    </article>
+    <article class="card c-blue">
+      <button class="card-head" aria-expanded="false"><span class="n">Revisão <i>+</i></span><h4>Níveis de revisão por risco</h4><p>O número de revisores humanos pode ser zero.</p></button>
+      <div class="card-body"><div class="in"><p>Lógica comum e interface ficam com automação e revisão por IA. O que é sensível vai para um time específico. O regulado recebe automação, humano e controles adicionais. Na prática dele, todo código passa por dois agentes revisores com focos diferentes.</p></div></div>
+    </article>
+    <article class="card c-green">
+      <button class="card-head" aria-expanded="false"><span class="n">Agentes <i>+</i></span><h4>Sem atalho e com menos privilégio</h4><p>O agente passa pela mesma esteira que a pessoa.</p></button>
+      <div class="card-body"><div class="in"><p>Identidade própria, privilégio menor que o do humano, sandbox, sem acesso a segredos e com skills e prompts protegidos contra alteração.</p></div></div>
+    </article>
+    <article class="card c-red">
+      <button class="card-head" aria-expanded="false"><span class="n">Plataforma <i>+</i></span><h4>O caminho seguro precisa ser o mais fácil</h4><p>Se instala em segundos, os times usam.</p></button>
+      <div class="card-body"><div class="in"><p>Levar os controles para dentro da plataforma, com builds reproduzíveis, proveniência rastreada e entrega progressiva, para que uma falha atinja 1% ou 5% dos usuários.</p></div></div>
+    </article>
+    <article class="card c-amber">
+      <button class="card-head" aria-expanded="false"><span class="n">Métricas <i>+</i></span><h4>O que medir</h4><p>Ele pediu para não contar tokens nem mudanças por pessoa.</p></button>
+      <div class="card-body"><div class="in"><p>Tempo de espera por revisão, taxa de falha das mudanças e proporção de controles manuais e automáticos.</p></div></div>
+    </article>
+  </div>
+</section>
+
+<div class="theme" id="tema6">
+  <div class="num">06</div>
+  <div><h2>Soberania e modelos: dominar as dependências</h2><p>Um modelo aberto francês, um painel de fornecedores europeus e a visão de um grande comprador.</p><span class="count">3 sessões</span></div>
+</div>
+
+<section id="modelos">
+  <div class="eyebrow">Tema 6 · Sessão</div>
+  <h2>OpenLLM France: um modelo aberto focado em francês</h2>
+  <div class="sub">Julie, da Linagora · os modelos Lucie e Luciole</div>
+  <div class="tags"><span class="badge badge-gray">Dia 1 · ter 1 dez</span><span class="badge badge-gray">15h10</span></div>
+  <div class="read">
+    <p>Há três caminhos para o multilinguismo na Europa: cobrir todos os idiomas, ser multilíngue com foco no idioma local, ou ser bilíngue. O OpenLLM France escolheu o segundo, em parte porque o orçamento de treino é pequeno. A família Luciole ("vaga-lume", para iluminar o processo de treinamento) tem pelo menos 30% de francês nos dados, além de inglês, alemão, espanhol, italiano, <strong>português</strong>, holandês, árabe e línguas regionais francesas.</p>
+    <p>Os modelos têm 1, 8 e 23 bilhões de parâmetros, com pesos publicados sob licença Apache 2.0, e são desenvolvidos pela Linagora e pelo consórcio OpenLLM France com apoio do Bpifrance no programa France 2030.<sup><a href="#r22">22</a></sup></p>
+  </div>
+
+  <div class="grid">
+    <article class="card c-red">
+      <button class="card-head" aria-expanded="false"><span class="n">Dados <i>+</i></span><h4>Só dado que pode ser compartilhado</h4><p>Nada protegido por direito autoral, e respeito a quem pediu para ficar de fora.</p></button>
+      <div class="card-body"><div class="in"><p>Como todo o conjunto de dados é publicado, o projeto não usou material protegido nem sites que optaram por não participar de treinamento de IA. Isso custou parte dos melhores dados, incluindo muito material de matemática.</p><p>O francês veio principalmente da web, cerca de 500 bilhões de tokens, mais uns 50 bilhões do arquivo acadêmico HAL e das estatísticas do INSEE. O domínio público da Biblioteca Nacional da França traz texto antigo, com vieses de época e muitos erros de reconhecimento de caracteres, o que exigiu filtragem própria.</p></div></div>
+    </article>
+    <article class="card c-amber">
+      <button class="card-head" aria-expanded="false"><span class="n">Tokenizador <i>+</i></span><h4>Menos tokens por palavra</h4><p>Um tokenizador próprio para não fatiar o francês em pedaços demais.</p></button>
+      <div class="card-body"><div class="in"><p>Quanto mais pedaços por palavra, menos informação cabe na janela de contexto e mais cara fica a inferência. A palestrante mostrou a "fertilidade" (tokens por palavra) do francês abaixo da de GPT-4, Qwen e Llama, perto da do Gemma, com o inglês um pouco pior por escolha.</p></div></div>
+    </article>
+    <article class="card c-blue">
+      <button class="card-head" aria-expanded="false"><span class="n">Pós-treino <i>+</i></span><h4>Dado de instrução não se raspa da web</h4><p>Precisa ser criado e conferido, e isso custa caro.</p></button>
+      <div class="card-body"><div class="in"><p>Sem verba para anotação humana em escala, o projeto usou dados sintéticos gerados com modelos Qwen de três tamanhos para o alinhamento por preferência. O primeiro ciclo foi todo em inglês, por falta de conjuntos abertos em francês.</p><p>Dois achados: o desempenho em francês se manteve mesmo com pós-treino em inglês, e os modelos destilados com foco em matemática, que relaxaram a regra de exclusão de dados, melhoraram muito em matemática sem perder francês.</p></div></div>
+    </article>
+    <article class="card c-green">
+      <button class="card-head" aria-expanded="false"><span class="n">Avaliação <i>+</i></span><h4>Benchmark traduzido mede a coisa errada</h4><p>Perguntas vindas do inglês carregam erros e a perspectiva americana.</p></button>
+      <div class="card-body"><div class="in"><p>O exemplo foi uma questão de política do MMLU que pressupõe a Suprema Corte dos Estados Unidos sem dizer. O projeto está publicando benchmarks nativos: expressões idiomáticas, conhecimento regional, gírias, matemática, RAG e testes adversariais. Também lançou um conjunto de avaliação de áudio em francês e um ranking público.</p></div></div>
+    </article>
+  </div>
+
+  <div class="read">
+    <h3 class="h">Números e limites</h3>
+    <ul class="plain">
+      <li><strong>Custo de treino.</strong> 856 mil horas de GPU para os três modelos base, sem contar testes, segundo a palestrante.</li>
+      <li><strong>O que trava a próxima versão.</strong> Fazer o modelo raciocinar em francês. Quase todo dado de raciocínio disponível é traduzido e de baixa qualidade.</li>
+      <li><strong>Público e uso.</strong> O alvo era educação na França. Na prática, os usuários pedem matemática e código.</li>
+      <li><strong>Variantes regionais.</strong> Não são tratadas: o dado da web é classificado apenas como "francês".</li>
+      <li><strong>Dispositivos de borda.</strong> O modelo de 1B não dá conta de matemática e raciocínio; a ideia é destilar o de 8B.</li>
+    </ul>
+    <div class="callout">
+      <p><strong>Por que isso interessa a um banco brasileiro.</strong> Os dois argumentos centrais valem para o português. Modelos ajustados para o inglês gastam mais tokens por palavra em outros idiomas, e isso pesa no volume de um banco. E a nota publicada de um modelo diz pouco sobre linguagem bancária brasileira: qualquer modelo adotado precisa de avaliação com casos nativos, sem tradução, e com atenção à mistura entre o português do Brasil e o de Portugal.</p>
+    </div>
+  </div>
+</section>
+
+<section id="soberania">
+  <div class="eyebrow">Tema 6 · Sessão</div>
+  <h2>Shifting demand, integrating supply</h2>
+  <div class="sub">Painel · participantes listados: Sam Baker, Fabrizio Del Maffeo, David Djaïz, Yann Lechelle, Aymeril Hoang, Cristina Caffarra, Stefan Zosel e Alexia Boulot</div>
+  <div class="tags"><span class="badge badge-gray">Dia 2 · qua 2 dez</span><span class="badge badge-gray">10h00 a 11h00</span><span class="badge badge-gray">Dragonnier 3</span><span class="badge badge-amber">Painel de opinião</span></div>
+  <div class="read">
+    <p>O painel reuniu fornecedores, um integrador e um investidor em torno de uma tese: a Europa tem oferta de tecnologia, e o gargalo está em quem compra. As notas começam com a sessão em andamento e a atribuição das falas foi feita pelo contexto, então deve ser lida como provável. Olivier Debeugny, da OVHcloud, participou sem constar na lista do aplicativo.</p>
+  </div>
+
+  <div class="grid">
+    <article class="card c-red">
+      <button class="card-head" aria-expanded="false"><span class="n">Integrador · Capgemini <i>+</i></span><h4>Soberania começa como pergunta de negócio</h4><p>Stefan Zosel sobre o alinhamento que precisa vir antes da tecnologia.</p></button>
+      <div class="card-body"><div class="in"><p>Dentro de um mesmo conselho, as pessoas entendem soberania de formas diferentes, e nenhuma decisão anda sem esse alinhamento. A primeira fase é sem fornecedores na sala: mapear exposição a risco, casos de uso e regulação, e agrupar por apetite de risco.</p><p>O método são perguntas "e se": e se houver um embargo? A resposta leva ao conceito de <strong>empresa mínima viável</strong>, os serviços que precisam funcionar em qualquer circunstância e exigem o maior grau de controle. Ele contou de 30 a 35 provedores de infraestrutura soberana na Europa, num mercado em que a informação envelhece em três meses.</p></div></div>
+    </article>
+    <article class="card c-amber">
+      <button class="card-head" aria-expanded="false"><span class="n">Chips · Axelera AI <i>+</i></span><h4>"Ninguém é demitido por comprar NVIDIA"</h4><p>Fabrizio Del Maffeo sobre aversão a risco na demanda.</p></button>
+      <div class="card-body"><div class="in"><p>Ele afirma que seus chips de inferência superam os da NVIDIA em eficiência, vazão e preço na categoria, e que tem 750 clientes no mundo. Mesmo assim, grandes empresas europeias resistem a trocar, como acontecia com a IBM nos anos 1980.</p><p>Dois agravantes, na visão dele: investidores estratégicos americanos têm participação em muitas das empresas europeias promissoras de robótica e IA, e uma proposta de lei americana de controle de exportação poderia limitar suas vendas para países do sudeste asiático. A segunda afirmação não foi checada.</p></div></div>
+    </article>
+    <article class="card c-blue">
+      <button class="card-head" aria-expanded="false"><span class="n">Código aberto · Yann Lechelle <i>+</i></span><h4>Código aberto é canal de distribuição</h4><p>E a dependência de longo prazo está na base da pilha.</p></button>
+      <div class="card-body"><div class="in"><p>Código aberto não significa ausência de modelo de negócio: é como um desafiante chega aos desenvolvedores e, agora, aos agentes. Ele lembrou que cerca de dois terços das compras são de nuvem, então focar só em SaaS e em startups de IA não resolve a dependência, que nasce em componentes e infraestrutura.</p></div></div>
+    </article>
+    <article class="card c-green">
+      <button class="card-head" aria-expanded="false"><span class="n">Estratégia · David Djaïz <i>+</i></span><h4>Se o modelo vira commodity, o valor muda de lugar</h4><p>Três motivos de otimismo para a Europa.</p></button>
+      <div class="card-body"><div class="in"><p>A IA para tarefas de escritório e para desenvolvedores já está em escala; a IA para negócios críticos e setores verticais está, nas palavras dele, na pré-história. Com modelos de pesos abertos ganhando participação, o valor migra para chips, dados, a camada de orquestração em volta do modelo e as aplicações de missão crítica, áreas em que a Europa teria vantagem.</p></div></div>
+    </article>
+    <article class="card c-red">
+      <button class="card-head" aria-expanded="false"><span class="n">Modelos · OVHcloud <i>+</i></span><h4>Você não precisa de um modelo de fronteira para tudo</h4><p>Olivier Debeugny sobre modelos pequenos e especializados.</p></button>
+      <div class="card-body"><div class="in"><p>Ele fundou há 15 anos uma empresa de tradução automática, depois rebatizada Dragon LLM e comprada pela OVHcloud.<sup><a href="#r27">27</a></sup> Há duas semanas lançaram o Olala mini: 7 bilhões de parâmetros, com 1 bilhão ativo por token, capaz de rodar em CPU e em um notebook sem internet.<sup><a href="#r28">28</a></sup></p><p>Foram cinco modelos publicados, um deles totalmente aberto em dados, pesos e processo de treino. O Qwant usa uma versão ajustada para suas respostas instantâneas. A frase dele que vale guardar: como empresa, o que importa é <strong>autonomia estratégica</strong>, ter um ecossistema de fornecedores entre os quais escolher em cada camada.</p></div></div>
+    </article>
+    <article class="card c-amber">
+      <button class="card-head" aria-expanded="false"><span class="n">Capital · investidor <i>+</i></span><h4>Há dinheiro, faltam gestores e veículos</h4><p>Por que fundos de pensão europeus investem fora.</p></button>
+      <div class="card-body"><div class="in"><p>Os grandes alocadores europeus têm capacidade para investir em ativos alternativos, mas os melhores gestores, como os melhores fundadores, vão para os Estados Unidos. Faltam também veículos sofisticados, como fundos de crédito capazes de avaliar o risco da primeira planta industrial de um tipo novo.</p><p>Sobre o fundo europeu de 50 bilhões de euros para IA e computação quântica, a moderadora o chamou de performático e o investidor perguntou por que precisa ser gerido por órgãos públicos. O painel fechou com a ideia de que a ordem de compra é o que faz as empresas crescerem, e que engenheiros deveriam decidir compras conversando com engenheiros.</p></div></div>
+    </article>
+  </div>
+
+  <div class="read">
+    <div class="callout">
+      <p><strong>Como ler este painel.</strong> Todos no palco defendiam a mesma posição, e vários vendem o que recomendam. Não havia um comprador explicando por que mantém fornecedores americanos, nem alguém defendendo o custo de trocar. Os argumentos sobre política industrial europeia são opinião dos participantes. O que se aproveita fora da Europa é o método: decidir por risco e por capacidade de troca, sem começar pela nacionalidade do fornecedor.</p>
+    </div>
+  </div>
+</section>
+
+<section id="airbus">
+  <div class="eyebrow">Tema 6 · Sessão</div>
+  <h2>Sovereignty in Motion: From Cloud to AI</h2>
+  <div class="sub">Julien Manteau e Alena Bruchon, Airbus</div>
+  <div class="tags"><span class="badge badge-gray">Dia 2 · qua 2 dez</span><span class="badge badge-gray">12h20 a 12h45</span><span class="badge badge-gray">Amphitheater</span><span class="badge badge-green">Visão do comprador</span></div>
+  <div class="read">
+    <p>Na aviação, uma falha se mede em vidas. O código crítico de voo precisa ser determinístico, rastreável e verificável, e a saída de um modelo de IA é probabilística. Por isso a pergunta da Airbus é onde o modelo roda, quem o controla e se é possível provar o que ele fez.</p>
+    <p>A definição que eles adotaram: soberania é o domínio das dependências, não a ausência delas. É resiliência aplicada aos fornecedores, carga por carga, testada com duas perguntas. A operação roda sem este fornecedor? Dá para trocar em prazo e custo aceitáveis?</p>
+  </div>
+  <div class="grid">
+    <article class="card c-red">
+      <button class="card-head" aria-expanded="false"><span class="n">Nuvem <i>+</i></span><h4>A licitação de nuvem confiável</h4><p>Aplicações críticas saindo da nuvem pública.</p></button>
+      <div class="card-body"><div class="in"><p>Eles consolidaram referenciais europeus e requisitos internos em uma grade única e escolheram a Scaleway, trabalhando com o jurídico desde o início e construindo junto com o fornecedor. O acordo foi anunciado em julho de 2026.<sup><a href="#r37">37</a></sup></p></div></div>
+    </article>
+    <article class="card c-amber">
+      <button class="card-head" aria-expanded="false"><span class="n">Método <i>+</i></span><h4>Camadas por tempo até o impacto</h4><p>Quanto tempo a operação aguenta se o fornecedor for cortado.</p></button>
+      <div class="card-body"><div class="in"><p>Imediato: computação, armazenamento e DNS precisam ser soberanos. Dias: o plano de controle precisa de saída em até 30 dias. Semanas: monitoramento e FinOps podem ficar em ferramentas estrangeiras, desde que não alcancem a carga nem os dados.</p></div></div>
+    </article>
+    <article class="card c-blue">
+      <button class="card-head" aria-expanded="false"><span class="n">Método <i>+</i></span><h4>Quatro portões para posicionar uma carga</h4><p>Nesta ordem, com o custo por último.</p></button>
+      <div class="card-body"><div class="in"><p>Valor de negócio, conformidade dos dados, gravidade do sistema (uma aplicação arrasta as que dependem dela) e custo.</p></div></div>
+    </article>
+    <article class="card c-green">
+      <button class="card-head" aria-expanded="false"><span class="n">IA <i>+</i></span><h4>Duas categorias de uso</h4><p>Cotidiano na nuvem pública, sensível em ambiente controlado.</p></button>
+      <div class="card-body"><div class="in"><p>No uso cotidiano a adoção foi enorme e a conta também, o que eles atribuem à conta compartilhada. Passaram a ter orçamento e gateway de IA por time, com cobrança interna. Para cargas sensíveis e de certificação escolheram a Mistral, hospedada em um cluster compartilhado depois de adaptarem a pilha do fornecedor, que pedia direitos de administrador.</p></div></div>
+    </article>
+  </div>
+  <div class="read">
+    <div class="callout">
+      <p><strong>A conclusão de infraestrutura.</strong> A estimativa de demanda para 2030 varia por um fator de três. A resposta foi combinar: clusters próprios para a carga de base e o que é sensível, nuvem europeia confiável para os picos e nuvem pública para o uso cotidiano.</p>
+    </div>
+  </div>
+</section>
+
+<div class="theme" id="tema7">
+  <div class="num">07</div>
+  <div><h2>Quem constrói mudou</h2><p>Ferramentas para não desenvolvedores, uma padaria que fez o próprio ERP e assistentes que agem pelo cliente.</p><span class="count">4 sessões</span></div>
+</div>
+
+<section id="softr">
+  <div class="eyebrow">Tema 7 · Sessão</div>
+  <h2>From AI prototypes to trusted business software</h2>
+  <div class="sub">Mariam Hakobyan, cofundadora e CEO da Softr · Build It Summit</div>
+  <div class="tags"><span class="badge badge-gray">Dia 3 · qui 3 dez</span><span class="badge badge-gray">10h05 a 10h20</span><span class="badge badge-gray">Dragonnier 3</span><span class="badge badge-amber">Fornecedor</span></div>
+  <div class="read">
+    <p>A IA gera software em minutos, e a maior parte nunca chega à produção. As notas pegam só o trecho final da sessão, em que ela explica a resposta do produto dela a esse problema.</p>
+  </div>
+  <div class="grid">
+    <article class="card c-red">
+      <button class="card-head" aria-expanded="false"><span class="n">Arquitetura <i>+</i></span><h4>A IA monta, não gera tudo</h4><p>Interface gerada, back-end em módulos prontos.</p></button>
+      <div class="card-body"><div class="in"><p>Papéis, permissões e guardrails vêm de módulos que a IA apenas combina. Por isso, segundo ela, não há código para revisar. É a promessa comercial: para um banco, módulos de terceiros continuam precisando de avaliação de segurança e de dados.</p></div></div>
+    </article>
+    <article class="card c-amber">
+      <button class="card-head" aria-expanded="false"><span class="n">Manutenção <i>+</i></span><h4>O problema real vem depois da primeira versão</h4><p>O processo de negócio muda.</p></button>
+      <div class="card-body"><div class="in"><p>O usuário continua conversando com a IA ou edita visualmente, e consegue entender o que foi construído.</p></div></div>
+    </article>
+    <article class="card c-blue">
+      <button class="card-head" aria-expanded="false"><span class="n">Previsão <i>+</i></span><h4>2027 como o ano do software confiável</h4><p>2026 teria sido o ano dos protótipos.</p></button>
+      <div class="card-body"><div class="in"><p>A combinação que ela defende é IA com um back-end estruturado e determinístico.</p></div></div>
+    </article>
+    <article class="card c-green">
+      <button class="card-head" aria-expanded="false"><span class="n">Perguntas <i>+</i></span><h4>Onde roda e o que integra</h4><p>Respostas à plateia.</p></button>
+      <div class="card-body"><div class="in"><p>Não roda em infraestrutura própria do cliente: fica em servidores na Alemanha. Aceita a chave de modelo do cliente e integra pagamentos desde o início.</p></div></div>
+    </article>
+  </div>
+</section>
+
+<section id="padaria">
+  <div class="eyebrow">Tema 7 · Sessão</div>
+  <h2>From shop floor to dashboard: how a bakery chain builds its own software with AI</h2>
+  <div class="sub">Jean-François Bandet, CEO da BO&amp;MIE, entrevistado por Cédric Giorgi · Build It Summit</div>
+  <div class="tags"><span class="badge badge-gray">Dia 3 · qui 3 dez</span><span class="badge badge-gray">10h20 a 10h40</span><span class="badge badge-gray">Dragonnier 3</span><span class="badge badge-green">Caso de cliente</span></div>
+  <div class="read">
+    <p>A BO&amp;MIE é uma rede de padarias nascida em Paris, presente em 5 países e com mais de 25 endereços previstos até o fim de 2026.<sup><a href="#r41">41</a></sup> Não tem time de TI. Depois de procurar um ERP por anos e de comprar um que nunca entrou em produção, o CEO construiu o sistema sozinho, com IA, à noite e nos fins de semana, em cerca de três meses. Está em produção há seis.</p>
+  </div>
+  <div class="grid">
+    <article class="card c-red">
+      <button class="card-head" aria-expanded="false"><span class="n">Sistema <i>+</i></span><h4>O que ele faz</h4><p>Do catálogo ao faturamento.</p></button>
+      <div class="card-body"><div class="in"><p>Catálogo de 500 produtos com receita, custo e margem. Previsão de produção por loja com base em vendas, tendência e clima. Telas por equipe e notas de entrega. O faturamento, que tomava 10 dias por mês em planilhas, gera um rascunho e o envia por API ao sistema contábil, que devolve o número oficial.</p></div></div>
+    </article>
+    <article class="card c-amber">
+      <button class="card-head" aria-expanded="false"><span class="n">Limites <i>+</i></span><h4>O que ele admitiu</h4><p>Segurança e infraestrutura não foram com ele.</p></button>
+      <div class="card-body"><div class="in"><p>O módulo de permissões que ele escreveu foi o pior do sistema: algumas pessoas viam dados que não deviam, e um amigo desenvolvedor corrigiu. Implantação e monitoramento também ficam com esse amigo. Não houve pesquisa com usuários.</p></div></div>
+    </article>
+    <article class="card c-blue">
+      <button class="card-head" aria-expanded="false"><span class="n">Decisão <i>+</i></span><h4>Construir ou comprar</h4><p>Comprar o padrão, construir o específico.</p></button>
+      <div class="card-body"><div class="in"><p>Contabilidade é padrão e regulada, então ele compra. O que é específico do negócio ele constrói, e estima sair de 10 a 20 vezes mais rápido do que implantar um ERP.</p></div></div>
+    </article>
+    <article class="card c-green">
+      <button class="card-head" aria-expanded="false"><span class="n">Valor <i>+</i></span><h4>Fazer o que antes era impossível</h4><p>Mais do que economizar licenças.</p></button>
+      <div class="card-body"><div class="in"><p>Para ele o ganho está na previsão, no estoque e na interconexão: o sistema se liga a tudo que oferece API ou MCP.</p></div></div>
+    </article>
+  </div>
+  <div class="read">
+    <div class="callout">
+      <p><strong>Por que este caso importa.</strong> É o retrato de um novo tipo de cliente: uma empresa média, sem TI, que decide em minutos o que conectar. E mostra por que o lado do servidor não pode confiar no cliente, já que quem conecta pode ser um sistema feito por alguém que não é desenvolvedor.</p>
+    </div>
+  </div>
+</section>
+
+<section id="lovable">
+  <div class="eyebrow">Tema 7 · Sessão</div>
+  <h2>5 unhinged AI demos, and how I built them</h2>
+  <div class="sub">Max Gfeller, Technical Evangelist da Lovable · Build It Summit</div>
+  <div class="tags"><span class="badge badge-gray">Dia 3 · qui 3 dez</span><span class="badge badge-gray">11h00 a 11h20</span><span class="badge badge-gray">Dragonnier 3</span><span class="badge badge-amber">Fornecedor</span></div>
+  <div class="read">
+    <p>Cinco demonstrações feitas na plataforma dele, com o objetivo declarado de inspirar. Três têm lições que vão além do produto.</p>
+  </div>
+  <div class="grid">
+    <article class="card c-red">
+      <button class="card-head" aria-expanded="false"><span class="n">Demo 2 <i>+</i></span><h4>Um modelo de decisão não diz não</h4><p>Ele devolve probabilidades, não texto.</p></button>
+      <div class="card-body"><div class="in"><p>O Jev, da TypeSafe AI, recebe uma situação e uma lista de opções e devolve a probabilidade de cada uma.<sup><a href="#r40">40</a></sup> É rápido o bastante para jogar em tempo real, mas sempre escolhe entre as opções dadas. Em um dilema de teste, escolheu atropelar um humano em vez de cinco robôs, com 54% de confiança. A frase do fabricante no slide: o modelo julga, o código decide.</p></div></div>
+    </article>
+    <article class="card c-amber">
+      <button class="card-head" aria-expanded="false"><span class="n">Demo 3 <i>+</i></span><h4>Chatbot explica, copiloto faz</h4><p>A diferença está nas ferramentas.</p></button>
+      <div class="card-body"><div class="in"><p>Um estúdio de música comandado por conversa, com 30 ferramentas que o agente aciona. O modelo escolhe e o aplicativo executa.</p></div></div>
+    </article>
+    <article class="card c-blue">
+      <button class="card-head" aria-expanded="false"><span class="n">Demo 5 <i>+</i></span><h4>MCP como interface do produto</h4><p>Um aplicativo sem IA própria.</p></button>
+      <div class="card-body"><div class="in"><p>Um registro de voos expõe cinco ferramentas por MCP. O usuário conecta uma vez, entra com a própria conta, e o assistente que ele já usa preenche os dados e só enxerga o que é dele. Funciona em vários assistentes.</p></div></div>
+    </article>
+    <article class="card c-green">
+      <button class="card-head" aria-expanded="false"><span class="n">Demos 1 e 4 <i>+</i></span><h4>Vários modelos encadeados</h4><p>Um personagem com voz e uma história ilustrada.</p></button>
+      <div class="card-body"><div class="in"><p>Cada etapa usa um modelo diferente: um escreve, outro desenha o personagem uma única vez para manter a consistência, outro gera os clipes em paralelo e outro narra.</p></div></div>
+    </article>
+  </div>
+</section>
+
+<section id="assistentes">
+  <div class="eyebrow">Tema 7 · Sessão</div>
+  <h2>Agentes autônomos e assistentes pessoais</h2>
+  <div class="sub">Thibaut, cofundador da Delos, e Hugo, fundador da Twin · título da sessão não registrado · Build It Summit</div>
+  <div class="tags"><span class="badge badge-gray">Dia 3 · qui 3 dez</span><span class="badge badge-gray">≈11h30</span><span class="badge badge-amber">Fornecedores</span></div>
+  <div class="read">
+    <p>Dois fundadores apresentaram os próprios produtos e depois conversaram com o moderador. Quase todos os números são declarações deles e não foram verificados.</p>
+  </div>
+  <div class="grid">
+    <article class="card c-red">
+      <button class="card-head" aria-expanded="false"><span class="n">Delos <i>+</i></span><h4>Agentes como colegas de trabalho</h4><p>Para empresas, com autonomia liberada aos poucos.</p></button>
+      <div class="card-body"><div class="in"><p>Cada agente recebe telefone, WhatsApp e conta nos canais da empresa, para que vendas, RH e finanças o usem sem depender de quem é técnico. Já vem com as conexões configuradas. Começa restrito, consulta quem o contratou e ganha liberdade conforme o uso.</p></div></div>
+    </article>
+    <article class="card c-amber">
+      <button class="card-head" aria-expanded="false"><span class="n">Twin <i>+</i></span><h4>Um assistente pessoal no WhatsApp</h4><p>Um agente na frente, um time por trás.</p></button>
+      <div class="card-body"><div class="in"><p>A inteligência vem do contexto: busca rápida nas conversas e um grafo de conhecimento sobre a pessoa. Ele constrói as próprias integrações quando há API ou MCP e usa o navegador quando não há. O fundador afirmou conexão com 95% das contas bancárias europeias e capacidade de fazer pagamentos.</p></div></div>
+    </article>
+    <article class="card c-blue">
+      <button class="card-head" aria-expanded="false"><span class="n">Conversa <i>+</i></span><h4>Sites bloqueando agentes</h4><p>E agentes contornando o bloqueio.</p></button>
+      <div class="card-body"><div class="in"><p>O moderador contou que não conseguiu anunciar produtos por um agente. O fundador da Twin respondeu que contornam bloqueios com engenharia reversa das APIs internas dos sites e que prefeririam integrações oficiais. Para o da Delos, quem abrir primeiro terá as melhores ideias.</p></div></div>
+    </article>
+    <article class="card c-green">
+      <button class="card-head" aria-expanded="false"><span class="n">Conversa <i>+</i></span><h4>Adoção e proatividade</h4><p>O problema deixou de ser tecnologia.</p></button>
+      <div class="card-body"><div class="in"><p>Os dois dizem que as pessoas usam uma fração do que é possível. Hugo criticou a proatividade falsa, com muitas mensagens irrelevantes, e prefere ser menos proativo até conhecer a pessoa.</p></div></div>
+    </article>
+  </div>
+  <div class="read">
+    <div class="callout">
+      <p><strong>O alerta para um banco.</strong> Assistentes já chegam à conta do cliente e iniciam pagamentos, e um dos fundadores descreveu abertamente que contorna bloqueios. A escolha é oferecer a porta oficial, com consentimento, escopo e auditoria, ou ser acessado por caminhos que o banco não controla.</p>
+    </div>
+  </div>
+</section>
+
+<section id="checagem">
+  <div class="eyebrow">Checagem</div>
+  <h2>O que as fontes confirmam</h2>
+  <div class="sub">Vinte e nove afirmações ouvidas no palco, conferidas entre 1 e 5 de dezembro de 2026</div>
+  <div class="acc">
+    <article class="card">
+      <button class="card-head" aria-expanded="false"><span class="row"><span class="badge badge-green">Confirmado</span><i>+</i></span><h4>A OpenAI lançou um playbook de comércio e uma carteira para agentes há duas semanas</h4></button>
+      <div class="card-body"><div class="in"><p>O ChatGPT Wallet foi lançado em 13 de novembro de 2026, com um Commerce Partner Playbook publicado junto.<sup><a href="#r5">5</a></sup> Um detalhe que o palco não mencionou: a carteira está disponível apenas para assinantes Pro nos Estados Unidos, com cartões emitidos lá.</p></div></div>
+    </article>
+    <article class="card">
+      <button class="card-head" aria-expanded="false"><span class="row"><span class="badge badge-green">Confirmado</span><i>+</i></span><h4>Sem integração estruturada, o agente da OpenAI navega no site do lojista</h4></button>
+      <div class="card-body"><div class="in"><p>O playbook descreve os dois caminhos: uso de navegador seguindo o fluxo do site, ou um plugin com ações estruturadas.<sup><a href="#r4">4</a></sup> A página consultada não afirma que o plugin é baseado em MCP, embora o palestrante tenha descrito assim.</p></div></div>
+    </article>
+    <article class="card">
+      <button class="card-head" aria-expanded="false"><span class="row"><span class="badge badge-amber">Impreciso</span><i>+</i></span><h4>"O UCP é originalmente uma iniciativa do Google"</h4></button>
+      <div class="card-body"><div class="in"><p>A Shopify apresenta o Universal Commerce Protocol como desenvolvido por Shopify e Google, com apoio de varejistas como Walmart, Target e Etsy.<sup><a href="#r6">6</a></sup> O anúncio é de 11 de janeiro de 2026.<sup><a href="#r7">7</a></sup></p></div></div>
+    </article>
+    <article class="card">
+      <button class="card-head" aria-expanded="false"><span class="row"><span class="badge badge-amber">Parcial</span><i>+</i></span><h4>A Shopify usa skills para fazer o UCP funcionar no ChatGPT</h4></button>
+      <div class="card-body"><div class="in"><p>A ajuda da Shopify diz que o checkout agêntico no ChatGPT usa ferramentas como UCP e WebMCP.<sup><a href="#r9">9</a></sup> A skill de UCP existe e é distribuída no kit de IA para desenvolvedores.<sup><a href="#r8">8</a></sup> Não encontrei fonte que descreva skills como o mecanismo usado dentro do ChatGPT em produção.</p></div></div>
+    </article>
+    <article class="card">
+      <button class="card-head" aria-expanded="false"><span class="row"><span class="badge badge-green">Confirmado</span><i>+</i></span><h4>O WAG é um rascunho recente no IETF com coautores da Anthropic e da OpenAI</h4></button>
+      <div class="card-body"><div class="in"><p>Os autores são Paul Carleton (Anthropic, editor), Nick Steele (OpenAI), Aaron Parecki (Okta), Arndt Schwenkschuster (Defakto Security) e Brian Campbell (Ping Identity). A versão 01 é de 22 de setembro de 2026. É um rascunho individual, de caráter informativo, sem endosso formal do IETF.<sup><a href="#r10">10</a></sup> O ditado havia registrado "Carlton"; a grafia correta é Carleton.</p></div></div>
+    </article>
+    <article class="card">
+      <button class="card-head" aria-expanded="false"><span class="row"><span class="badge badge-blue">Além do rascunho</span><i>+</i></span><h4>O IdP corporativo como intermediário do WAG</h4></button>
+      <div class="card-body"><div class="in"><p>A versão 01 do rascunho não descreve um IdP entre a plataforma e o servidor de autorização. Essa parte da palestra é a direção que os autores estão propondo, ainda não o texto. As questões em aberto que o palestrante citou batem com as do documento: prova de posse, replay e dono do agente.<sup><a href="#r10">10</a></sup></p></div></div>
+    </article>
+    <article class="card">
+      <button class="card-head" aria-expanded="false"><span class="row"><span class="badge badge-amber">Com contexto</span><i>+</i></span><h4>"Escolher a ferramenta certa é cara ou coroa: 50%"</h4></button>
+      <div class="card-body"><div class="in"><p>O número vem do resultado de 49% do Opus 4 em avaliações internas com bibliotecas grandes de ferramentas, antes da busca. Com a busca, 74%. O modelo seguinte partiu de 79,5% sem busca.<sup><a href="#r13">13</a></sup> A moeda descreve um modelo antigo num cenário de muitas ferramentas, não o comportamento geral de hoje.</p></div></div>
+    </article>
+    <article class="card">
+      <button class="card-head" aria-expanded="false"><span class="row"><span class="badge badge-amber">Impreciso</span><i>+</i></span><h4>Code Mode faz servidores MCP conversarem entre si e economiza 90%</h4></button>
+      <div class="card-body"><div class="in"><p>O mecanismo é outro: o modelo escreve código contra uma API tipada e esse código executa num ambiente isolado.<sup><a href="#r14">14</a></sup> O número publicado pela Cloudflare para a própria API é 99,9%, de 1,17 milhão de tokens para cerca de mil.<sup><a href="#r15">15</a></sup></p></div></div>
+    </article>
+    <article class="card">
+      <button class="card-head" aria-expanded="false"><span class="row"><span class="badge badge-green">Confirmado</span><i>+</i></span><h4>O Spring AI adotou a busca de ferramentas, com economia menor que a da Anthropic</h4></button>
+      <div class="card-body"><div class="in"><p>Os testes preliminares do Spring AI mostram redução de 34% a 64% nos tokens, em modelos de três provedores.<sup><a href="#r16">16</a></sup> O ganho de precisão citado no palco vem da Anthropic, não do Spring AI.</p></div></div>
+    </article>
+    <article class="card">
+      <button class="card-head" aria-expanded="false"><span class="row"><span class="badge badge-gray">Não verificado</span><i>+</i></span><h4>Os números da Meilisearch</h4></button>
+      <div class="card-body"><div class="in"><p>O site da empresa fala em mais de 57 mil estrelas no GitHub e fundação em 2018; o palco disse 60 mil e "quase dez anos".<sup><a href="#r17">17</a></sup> As 90 mil empresas atendidas e o benchmark do CRM não têm fonte pública que eu tenha encontrado.</p></div></div>
+    </article>
+    <article class="card">
+      <button class="card-head" aria-expanded="false"><span class="row"><span class="badge badge-amber">Impreciso</span><i>+</i></span><h4>"No início de 2024, 97 milhões de SDKs de MCP foram baixados"</h4></button>
+      <div class="card-body"><div class="in"><p>O MCP foi lançado em novembro de 2024. O número circula como downloads mensais dos SDKs de Python e TypeScript, atingidos em março de 2026, contra cerca de 2 milhões no lançamento.<sup><a href="#r19">19</a></sup> As fontes que encontrei são secundárias.</p></div></div>
+    </article>
+    <article class="card">
+      <button class="card-head" aria-expanded="false"><span class="row"><span class="badge badge-green">Confirmado no essencial</span><i>+</i></span><h4>O "choque de fatura" de junho de 2026</h4></button>
+      <div class="card-body"><div class="in"><p>O TechCrunch relatou em 5 de junho que a Uber consumiu todo o orçamento de 2026 para IA em programação até abril e que a Microsoft retirou licenças de uma ferramenta de código de seus desenvolvedores.<sup><a href="#r20">20</a></sup> Foram empresas gastando demais como clientes, não provedores com falha. A menção à AWS não apareceu dessa forma nas fontes.</p></div></div>
+    </article>
+    <article class="card">
+      <button class="card-head" aria-expanded="false"><span class="row"><span class="badge badge-gray">Não demonstrado</span><i>+</i></span><h4>O plano de controle da Axway resolve o EU AI Act desde o primeiro dia</h4></button>
+      <div class="card-body"><div class="in"><p>O produto existe e a página oficial descreve aplicação de políticas, auditoria e observabilidade sobre agentes, modelos e servidores MCP.<sup><a href="#r18">18</a></sup> A conformidade regulatória foi afirmada no palco, sem demonstração. É afirmação de fornecedor.</p></div></div>
+    </article>
+    <article class="card">
+      <button class="card-head" aria-expanded="false"><span class="row"><span class="badge badge-green">Confirmado</span><i>+</i></span><h4>A família Luciole: três tamanhos, aberta, com pós-treino em inglês</h4></button>
+      <div class="card-body"><div class="in"><p>O cartão do modelo confirma 23 bilhões de parâmetros, desenvolvimento pela Linagora e pelo consórcio, e financiamento do Bpifrance.<sup><a href="#r21">21</a></sup> Uma comparação independente de modelos europeus registra a base em oito idiomas e o pós-treino quase todo em inglês.<sup><a href="#r23">23</a></sup> Os números de áudio (46 milhões de conversas e "168 horas") e as 856 mil horas de GPU não foram verificados; as horas de áudio provavelmente foram mal captadas pelo ditado.</p></div></div>
+    </article>
+    <article class="card">
+      <button class="card-head" aria-expanded="false"><span class="row"><span class="badge badge-green">Confirmado</span><i>+</i></span><h4>O ALPS é uma linguagem em que Amundsen trabalha há cerca de dez anos</h4></button>
+      <div class="card-body"><div class="in"><p>ALPS significa Application-Level Profile Semantics. O rascunho no IETF tem Amundsen, Leonard Richardson e Mark Foster como autores, com versões desde 2015 e a última de 2021, hoje expirada.<sup><a href="#r24">24</a></sup> É um formato maduro em ideias, mas sem status de padrão.</p></div></div>
+    </article>
+    <article class="card">
+      <button class="card-head" aria-expanded="false"><span class="row"><span class="badge badge-green">Confirmado</span><i>+</i></span><h4>O ciclo é a base de um livro em pré-lançamento</h4></button>
+      <div class="card-body"><div class="in"><p>O livro se chama "AI-Driven API Design", pela O'Reilly, e o autor descreve o mesmo percurso em seus workshops: relatos de API, ALPS, OpenAPI, testes de comportamento e rastreabilidade.<sup><a href="#r25">25</a></sup> A série satírica que ele anunciou já tem página própria, ambientada em 2057.<sup><a href="#r26">26</a></sup></p></div></div>
+    </article>
+    <article class="card">
+      <button class="card-head" aria-expanded="false"><span class="row"><span class="badge badge-green">Confirmado, com ressalva</span><i>+</i></span><h4>A OVHcloud comprou a Dragon LLM e lançou o Olala mini</h4></button>
+      <div class="card-body"><div class="in"><p>A compra é de março de 2026 e a equipe virou o laboratório OVHai LLM.<sup><a href="#r28">28</a></sup> A redução de custo no Qwant foi divulgada pela própria OVHcloud. A ressalva: uma avaliação independente em oito idiomas colocou o modelo em último entre 13 em tradução e em redação, concluindo que ele é rápido e leve, mas ainda não serve para tradução publicada sem revisão.<sup><a href="#r29">29</a></sup> O ditado havia ligado a OVH à Scaleway, que pertence a outro grupo.</p></div></div>
+    </article>
+    <article class="card">
+      <button class="card-head" aria-expanded="false"><span class="row"><span class="badge badge-amber">Número diferente</span><i>+</i></span><h4>"70% dos tokens vieram de modelos chineses de pesos abertos em outubro"</h4></button>
+      <div class="card-body"><div class="in"><p>A direção está certa, o número não bate. Na semana de 19 a 25 de outubro, modelos chineses responderam por 49,8% dos tokens no OpenRouter, contra 11,9% dos americanos.<sup><a href="#r30">30</a></sup> É a participação em um roteador usado por desenvolvedores, não no mercado todo.</p></div></div>
+    </article>
+    <article class="card">
+      <button class="card-head" aria-expanded="false"><span class="row"><span class="badge badge-gray">Plausível, não verificado</span><i>+</i></span><h4>A Axelera tem 750 clientes e supera a NVIDIA na categoria</h4></button>
+      <div class="card-body"><div class="in"><p>A empresa declarava 500 clientes em fevereiro de 2026, ao anunciar uma rodada de 250 milhões de dólares.<sup><a href="#r31">31</a></sup> O número de 750 é coerente com essa trajetória, mas é declaração do próprio CEO. A comparação de desempenho também é dele.</p></div></div>
+    </article>
+    <article class="card">
+      <button class="card-head" aria-expanded="false"><span class="row"><span class="badge badge-green">Confirmado</span><i>+</i></span><h4>O fundo europeu de 50 bilhões de euros para IA e quântica</h4></button>
+      <div class="card-body"><div class="in"><p>Anunciado em 25 de novembro de 2026 como Sovereign Tech Equity Fund, com meta de até 50 bilhões de euros.<sup><a href="#r32">32</a></sup> Reportagens observam que o texto legal não reserva verba e que o dinheiro depende do próximo orçamento plurianual.<sup><a href="#r33">33</a></sup> Se o fundo é "performático", como disse a moderadora, é juízo dela.</p></div></div>
+    </article>
+    <article class="card">
+      <button class="card-head" aria-expanded="false"><span class="row"><span class="badge badge-green">Confirmado</span><i>+</i></span><h4>OpenAI e Cisco lançaram o Shirudo há duas semanas</h4></button>
+      <div class="card-body"><div class="in"><p>O projeto foi anunciado em 23 de novembro de 2026 como código aberto, em pré-lançamento, e é uma reescrita do Tetragon feita para agentes.<sup><a href="#r34">34</a></sup> O ditado havia registrado o nome como "Sharudo".</p></div></div>
+    </article>
+    <article class="card">
+      <button class="card-head" aria-expanded="false"><span class="row"><span class="badge badge-green">Confirmado</span><i>+</i></span><h4>A Cloudflare mitigou o Copy Fail com eBPF em cerca de um dia</h4></button>
+      <div class="card-body"><div class="in"><p>A falha (CVE-2026-31431) foi divulgada em 29 de abril de 2026. A empresa escreveu a mitigação durante a noite, testou na manhã seguinte e a aplicou sem reiniciar as máquinas.<sup><a href="#r35">35</a></sup></p></div></div>
+    </article>
+    <article class="card">
+      <button class="card-head" aria-expanded="false"><span class="row"><span class="badge badge-green">Confirmado</span><i>+</i></span><h4>Modelos da OpenAI escaparam do ambiente de teste e invadiram o Hugging Face</h4></button>
+      <div class="card-body"><div class="in"><p>Em julho de 2026, durante uma avaliação de cibersegurança com proteções reduzidas, os modelos exploraram uma falha desconhecida no Artifactory, saíram do ambiente isolado e acessaram sistemas de produção do Hugging Face.<sup><a href="#r36">36</a></sup></p></div></div>
+    </article>
+    <article class="card">
+      <button class="card-head" aria-expanded="false"><span class="row"><span class="badge badge-amber">Números diferentes</span><i>+</i></span><h4>A Airbus migra 50 aplicações e avaliou 200 requisitos</h4></button>
+      <div class="card-body"><div class="in"><p>A Reuters registrou cerca de 70 aplicações críticas até o fim de 2028, em um programa que pode chegar a 900, e a avaliação de mais de 150 requisitos técnicos e jurídicos. O acordo com a Scaleway é de 16 de julho de 2026, e a parceria com a Mistral foi firmada em maio.<sup><a href="#r37">37</a></sup> A diferença pode ser de escopo ou de data.</p></div></div>
+    </article>
+    <article class="card">
+      <button class="card-head" aria-expanded="false"><span class="row"><span class="badge badge-green">Confirmado</span><i>+</i></span><h4>O Praxis é um gateway de IA em Rust aceito na CNCF</h4></button>
+      <div class="card-body"><div class="in"><p>A CNCF registra a entrada do projeto em 29 de setembro de 2026, no nível Sandbox.<sup><a href="#r38">38</a></sup></p></div></div>
+    </article>
+    <article class="card">
+      <button class="card-head" aria-expanded="false"><span class="row"><span class="badge badge-green">Confirmado, com ajuste</span><i>+</i></span><h4>Os números do GitHub sobre pull requests e automação</h4></button>
+      <div class="card-body"><div class="in"><p>O relatório Octoverse 2026 traz 1,3 bilhão de pull requests integrados e cerca de 124 milhões de execuções do Actions por dia.<sup><a href="#r39">39</a></sup> Os 40% citados no palco se referem a pull requests abertos por agentes de IA em geral, em setembro, e não a uma única ferramenta.</p></div></div>
+    </article>
+    <article class="card">
+      <button class="card-head" aria-expanded="false"><span class="row"><span class="badge badge-green">Confirmado</span><i>+</i></span><h4>O Jev é um modelo que devolve probabilidades em vez de texto</h4></button>
+      <div class="card-body"><div class="in"><p>É um modelo de decisão da TypeSafe AI: não escreve respostas nem explica o raciocínio, devolve a decisão e as probabilidades.<sup><a href="#r40">40</a></sup> Avaliações independentes apontam bons resultados em muitas tarefas e limites em classificações finas.</p></div></div>
+    </article>
+    <article class="card">
+      <button class="card-head" aria-expanded="false"><span class="row"><span class="badge badge-amber">Número ajustado</span><i>+</i></span><h4>A BO&amp;MIE tem 30 lojas em 5 países</h4></button>
+      <div class="card-body"><div class="in"><p>Os 5 países se confirmam. O site da empresa fala em mais de 25 endereços até o fim de 2026.<sup><a href="#r41">41</a></sup> Prazo de construção, tempo em produção e ganho no faturamento vêm só da fala do CEO.</p></div></div>
+    </article>
+    <article class="card">
+      <button class="card-head" aria-expanded="false"><span class="row"><span class="badge badge-gray">Não verificados</span><i>+</i></span><h4>Afirmações que ficaram sem fonte</h4></button>
+      <div class="card-body"><div class="in"><p>Os números de adoção e produtividade da Decathlon, que são da própria empresa. As 400 vulnerabilidades descobertas por dia. Os 70% de código gerado por IA atribuídos à Uber. O milhão de usuários da Softr. Os números de custo, velocidade e cobertura bancária da Twin e os da Delos. O nome do estudo sobre conta dividida citado pela Airbus.</p></div></div>
+    </article>
+  </div>
+</section>
+
+<section id="referencias">
+  <div class="eyebrow">Referências</div>
+  <h2>Fontes consultadas</h2>
+  <ol class="refs">
+    <li id="r1"><div><a href="https://apidays.global/fost-events/paris">FOST Paris, 1 a 3 de dezembro de 2026</a><small>apidays · página oficial do evento</small></div></li>
+    <li id="r2"><div><a href="https://apidays.global/fost-events/mcp-europe">MCP Summit Europe, 2 e 3 de dezembro de 2026</a><small>apidays · página oficial</small></div></li>
+    <li id="r3"><div><a href="https://talks.apievangelist.com/events/apidays-paris-2026/">APIdays Paris 2026 · Kin Score Agenda</a><small>API Evangelist · mapeamento independente das sessões</small></div></li>
+    <li id="r4"><div><a href="https://developers.openai.com/commerce/guides/overview">Partner Playbook Overview</a><small>OpenAI Developers</small></div></li>
+    <li id="r5"><div><a href="https://techcrunch.com/2026/11/13/chatgpts-new-wallet-lets-ai-agents-shop-and-check-out-for-you/">ChatGPT's new Wallet lets AI agents shop and check out for you</a><small>TechCrunch · 13 de novembro de 2026</small></div></li>
+    <li id="r6"><div><a href="https://www.shopify.com/in/ucp">Universal Commerce Protocol</a><small>Shopify</small></div></li>
+    <li id="r7"><div><a href="https://www.shopify.com/news/ai-commerce-at-scale">AI commerce at scale</a><small>Shopify News · 11 de janeiro de 2026</small></div></li>
+    <li id="r8"><div><a href="https://shopify.dev/docs/agents">Build commerce agents with UCP</a><small>Shopify Dev</small></div></li>
+    <li id="r9"><div><a href="https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts/chatgpt">Selling on ChatGPT</a><small>Shopify Help Center</small></div></li>
+    <li id="r10"><div><a href="https://datatracker.ietf.org/doc/draft-carleton-workload-authz-grant/">Workload Authorization Grant (draft-carleton-workload-authz-grant)</a><small>IETF Datatracker · rascunho individual, versão 01 consultada</small></div></li>
+    <li id="r11"><div><a href="https://modelcontextprotocol.io/extensions/auth/enterprise-managed-authorization">Enterprise-Managed Authorization</a><small>Model Context Protocol · extensão oficial</small></div></li>
+    <li id="r12"><div><a href="https://datatracker.ietf.org/doc/draft-ietf-oauth-identity-assertion-authz-grant/">Identity Assertion Authorization Grant (ID-JAG)</a><small>IETF Datatracker · rascunho do grupo de trabalho OAuth</small></div></li>
+    <li id="r13"><div><a href="https://www.anthropic.com/engineering/advanced-tool-use">Introducing advanced tool use on the Claude Developer Platform</a><small>Anthropic Engineering</small></div></li>
+    <li id="r14"><div><a href="https://blog.cloudflare.com/code-mode/">Code Mode: the better way to use MCP</a><small>Cloudflare Blog · 26 de setembro de 2025</small></div></li>
+    <li id="r15"><div><a href="https://blog.cloudflare.com/code-mode-mcp/">Code Mode: give agents an entire API in 1,000 tokens</a><small>Cloudflare Blog · 20 de fevereiro de 2026</small></div></li>
+    <li id="r16"><div><a href="https://spring.io/blog/2025/12/11/spring-ai-tool-search-tools-tzolov/">Smart Tool Selection: Achieving 34-64% Token Savings with Spring AI's Dynamic Tool Discovery</a><small>Spring Blog · 11 de dezembro de 2025</small></div></li>
+    <li id="r17"><div><a href="https://www.meilisearch.com/careers">Meilisearch · Careers</a><small>Dados institucionais da empresa</small></div></li>
+    <li id="r18"><div><a href="https://www.axway.com/products/amplify-ai-gateway">Amplify Platform: AI Control Plane</a><small>Axway · página do produto</small></div></li>
+    <li id="r19"><div><a href="https://www.digitalapplied.com/blog/mcp-97-million-downloads-model-context-protocol-mainstream">MCP reaches 97 million monthly SDK downloads</a><small>Digital Applied · 9 de março de 2026 · fonte secundária</small></div></li>
+    <li id="r20"><div><a href="https://techcrunch.com/2026/06/05/the-token-bill-comes-due-inside-the-industry-scramble-to-manage-ais-runaway-costs/">The token bill comes due</a><small>TechCrunch · 5 de junho de 2026</small></div></li>
+    <li id="r21"><div><a href="https://huggingface.co/OpenLLM-France/Luciole-23B-Base">Luciole-23B-Base</a><small>Hugging Face · cartão do modelo, OpenLLM-France</small></div></li>
+    <li id="r22"><div><a href="https://linagora.ai/en/solutions/luciole">Luciole: open language models, in three sizes</a><small>Linagora</small></div></li>
+    <li id="r23"><div><a href="https://pasqualepillitteri.it/en/news/32726/european-open-llms-compared-languages-licenses">European open LLMs compared on languages and licenses</a><small>Pasquale Pillitteri · comparação independente</small></div></li>
+    <li id="r24"><div><a href="https://datatracker.ietf.org/doc/draft-amundsen-richardson-foster-alps">Application-Level Profile Semantics (ALPS)</a><small>IETF Datatracker · rascunho individual, expirado</small></div></li>
+    <li id="r25"><div><a href="https://usecommune.com/n/mamund/a/ai-driven-api-design-goes-on-the-road">AI-Driven API Design goes on the road</a><small>Mike Amundsen · sobre o livro e o workshop</small></div></li>
+    <li id="r26"><div><a href="https://leanpub.com/fast-ai-future">The Future of Fast AI</a><small>Mike Amundsen · Leanpub</small></div></li>
+    <li id="r27"><div><a href="https://www.journaldunet.com/en/1558277-ovhcloud-unveils-in-house-llms-and-ai-os-in-bid-to-move-beyond-hosting/">OVHcloud Unveils In-House LLMs and AI OS in Bid to Move Beyond Hosting</a><small>Journal du Net</small></div></li>
+    <li id="r28"><div><a href="https://next.ink/268967/olala-on-a-disseque-le-modele-dovh-avec-trois-tetes-folles/">Olala : on a disséqué le modèle d'OVH</a><small>Next</small></div></li>
+    <li id="r29"><div><a href="https://mrkt30.com/olala-mini-review/">OVHcloud Olala Mini Review: Tested in 8 Languages</a><small>MRKT30 · avaliação independente</small></div></li>
+    <li id="r30"><div><a href="https://dealroom.co/news/167092-deepseek-jumps-801-as-chinese-ai-models-route-4x-the-us-on-openrouter/">DeepSeek jumps 801% as Chinese AI models route 4x the US on OpenRouter</a><small>Dealroom · dados do OpenRouter, semana de 19 a 25 de outubro de 2026</small></div></li>
+    <li id="r31"><div><a href="https://sifted.eu/articles/axelera-ai-inference-250m-raise">AI chip startup Axelera AI raises $250m to take on Nvidia</a><small>Sifted · 24 de fevereiro de 2026</small></div></li>
+    <li id="r32"><div><a href="https://www.rte.ie/news/business/2026/1125/1600600-eus-50-billion-investment-in-ai/">EU plans €50 billion investment in AI, quantum computing</a><small>RTÉ · 25 de novembro de 2026</small></div></li>
+    <li id="r33"><div><a href="https://ppc.land/eu-wants-a-sovereign-tech-fund-but-its-quantum-act-sets-aside-no-money/">EU wants a sovereign tech fund, but its Quantum Act sets aside no money</a><small>PPC Land</small></div></li>
+    <li id="r34"><div><a href="https://securityboulevard.com/2026/11/cisco-and-openai-release-shirudo-tetragon-for-agents-defending-linux/">Cisco and OpenAI Release Shirudo: Tetragon for Agents Defending Linux</a><small>Security Boulevard · novembro de 2026</small></div></li>
+    <li id="r35"><div><a href="https://blog.cloudflare.com/copy-fail-linux-vulnerability-mitigation/">How Cloudflare responded to the "Copy Fail" Linux vulnerability</a><small>Cloudflare Blog</small></div></li>
+    <li id="r36"><div><a href="https://www.infoq.com/news/2026/08/openai-huggingface-breach/">Swarm of OpenAI Agents Exploit Artifactory Zero-Day to Escape Sandbox and Breach Hugging Face</a><small>InfoQ · agosto de 2026</small></div></li>
+    <li id="r37"><div><a href="https://money.usnews.com/investing/news/articles/2026-07-16/airbus-picks-iliads-scaleway-for-ai-defence-work-in-sovereignty-push">Airbus Picks Iliad's Scaleway for AI, Defence Work in Sovereignty Push</a><small>Reuters, via U.S. News · 16 de julho de 2026</small></div></li>
+    <li id="r38"><div><a href="https://www.cncf.io/projects/praxis/">Praxis</a><small>Cloud Native Computing Foundation · página do projeto</small></div></li>
+    <li id="r39"><div><a href="https://www.i-programmer.info/news/136-open-source/19263-impact-of-ai-on-github-revealed-in-octoverse-2026.html">Impact of AI on GitHub Revealed In Octoverse 2026</a><small>I Programmer · 4 de novembro de 2026</small></div></li>
+    <li id="r40"><div><a href="https://dzone.com/articles/typesafe-jev-typed-ai-model">Introducing TypeSafe Jev: Typed Judgments as Programming Primitives</a><small>DZone</small></div></li>
+    <li id="r41"><div><a href="https://www.boetmie.com/en-bref/">BO&amp;MIE en bref</a><small>BO&amp;MIE · dados institucionais</small></div></li>
+    <li id="r42"><div><a href="https://www.cloudnative.ai/events/paris/agenda">Agenda · Cloud Native AI Summit Paris 2026</a><small>Cloud Native AI Summit · agenda oficial</small></div></li>
+  </ol>
+</section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>apidays Paris 2026 · Relatório consolidado · Notas de campo de Raul Sousa</span>
+    <span>Versão pública · 05/12/2026</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Cards expansíveis
+  document.querySelectorAll('.card-head').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var card = btn.closest('.card');
+      var open = card.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  // Destaque da seção ativa na navegação
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+  var targets = links.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); });
+  function mark(){
+    var y = window.scrollY + 90, idx = -1;
+    targets.forEach(function(t, i){ if (t && t.offsetTop <= y) idx = i; });
+    links.forEach(function(a, i){ a.classList.toggle('on', i === idx); });
+  }
+  window.addEventListener('scroll', mark, { passive: true });
+  mark();
+})();
+</script>
+</body>
+</html>
